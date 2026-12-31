@@ -1,0 +1,196 @@
+{
+  "time": "2026-12-31T06:21:18.824Z",
+  "source": "d23e401004323ac2789079417b44939ada260c8af7adc875ed67542a577df54d",
+  "card": "0ba8291e92d980a443ad84ef98745f6f047c5118bce85f41a6d012c37a9a7c08",
+  "task": {
+    "goal": "M1 在 DAL-W20 验证 OHAudio 帧时钟、闪标、触摸和暂停，保留 HRK 自检",
+    "outOfScope": "M2 计分结算、完整 T6/T8、产品验收及发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机测试",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "编译主机用例",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T1 预填充、重锚、偏移、40 ms 末窗乱序、迟到、单次结束和停滞",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m1_audio",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T2 三比例与安全区往返≤1px、黑边、交叉、四指、取消及溢出清理",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m1_touch",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 两通路各十轮核对播放帧、末窗和唯一结束，无超时",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m1-evidence.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "待人工在可听外放下确认脉冲与闪标对应，暂停恢复无跳变",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "待真人在 DAL-W20 双指交叉、四指、出界再入和取消，无串指残留，并验证溢出后重试",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "待实机换路、独立失焦、Surface 重建和停滞注入，核对停播、手动重锚、ClockStall 和重试，回归后台暂停",
+        "argv": []
+      },
+      {
+        "kind": "regression",
+        "expect": "回归 HRK 和诊断",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "回归规格映射",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "回归签名包 tablet 和原生库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "BLOCKED",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机测试",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "编译主机用例",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T1 预填充、重锚、偏移、40 ms 末窗乱序、迟到、单次结束和停滞",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T2 三比例与安全区往返≤1px、黑边、交叉、四指、取消及溢出清理",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 两通路各十轮核对播放帧、末窗和唯一结束，无超时",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "待人工在可听外放下确认脉冲与闪标对应，暂停恢复无跳变",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "待真人在 DAL-W20 双指交叉、四指、出界再入和取消，无串指残留，并验证溢出后重试",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "待实机换路、独立失焦、Surface 重建和停滞注入，核对停播、手动重锚、ClockStall 和重试，回归后台暂停",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "regression",
+      "expect": "回归 HRK 和诊断",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "回归规格映射",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "回归签名包 tablet 和原生库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

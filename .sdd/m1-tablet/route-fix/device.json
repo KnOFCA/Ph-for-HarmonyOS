@@ -1,0 +1,36 @@
+{
+  "hap": "A9E870D77BCFCF483CCBF8FFD89B3B4FB69B829B6D686D8C70A17FE1A4D26FDE",
+  "sources": {
+    "cpp/CMakeLists.txt": "5E16B4C3C7700C813A69652EC42BCC83941ECCEB8CA7DB0955BEA50DAA81692B",
+    "cpp/tablet.cpp": "A24B756FF5661DE96D18C3E272A4C1604AD7D243F8EE257879031B62E6D3FBF3",
+    "cpp/diagnostic.h": "73AD4FDD96568BD4777A3793F32E5744F29E52E8662584AB6899D76CBF7A4881",
+    "ets/entryability/EntryAbility.ets": "39BCABBAA2571365AA75E3A04A20437BA107D99F9C928FF7141A8895A81DE783",
+    "ets/pages/Index.ets": "1096D467FA2EC099948547F9764DE8C2CFB1F728884562B7F89221ACF533A9C2",
+    "module.json5": "8B93BB8B4B200C0D4A973F30C77378685043C378D84C8B60598C15559B0A31CB",
+    "cpp/bridge.cpp": "E214B4180AF3CA8B64473740FA5887BCE47EB920C4FB8A9241B4168DC7493ABC"
+  },
+  "ends": [
+    "end FAST round=1 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=2 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=3 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=4 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=5 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=6 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=7 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=8 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=9 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=10 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=1 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=2 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=3 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=4 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=5 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=6 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=7 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=8 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=9 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=10 frame=146640 last=144000 count=2 late=0 flash=6"
+  ],
+  "model": "DAL-W20",
+  "api": 26
+}

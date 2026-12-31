@@ -1,0 +1,29 @@
+{
+  "model": "DAL-W20",
+  "api": 26,
+  "system": "7.0.0.130(SP12C00E130R5P5)",
+  "hz": 60,
+  "route": "FAST output type=2",
+  "hap": "03ECA992C95C3935C1DE1139E9D4860C75A307EFFDEAAD169D9E714F322F3EB9",
+  "sources": {
+    "orbit.h": "CF620E7AC59545A33BFA6F3400552E23BD41B81441F0A3B2F39D5F7695E81BA5",
+    "stage.h": "E09C4ED0B26FDA7AF7F1A7D5BCB2A557B57F7212E08EB61B8943FF0F315ED464",
+    "practice.h": "189C964E3CA0A0FADF25051B8F230635B9D710EF5B20231F2221E40487ED7368",
+    "tablet.cpp": "CEEDFC5FC6E9F1F535E96A6D28D1BE2D4EC3079CF16ADE499F817C9821610F24",
+    "../ets/pages/Index.ets": "B010389D93FB9ABBB2070B166FCFAAD60EF50AA30748B72DF1EE0F810B99A595"
+  },
+  "probe": "第 5 拍 · 3000 ms",
+  "method": "HDC 安装，按普通自动、普通回放、进阶自动、进阶回放读取 PFH 界面和同进程 PFHM2 finish 摘要。",
+  "ends": [
+    "finish mode=21 score=1000000 p=90 g=0 miss=0 late=0 frame=3745920",
+    "finish mode=22 score=1000000 p=90 g=0 miss=0 late=0 frame=3746160",
+    "finish mode=21 score=1000000 p=198 g=0 miss=0 late=0 frame=3746160",
+    "finish mode=22 score=1000000 p=198 g=0 miss=0 late=0 frame=3745920"
+  ],
+  "screens": [
+    "结算  自动  FAST  1000000 分  最大连击 90  P 90  G 0  Miss 0  早 0  晚 0",
+    "结算  回放  FAST  1000000 分  最大连击 90  P 90  G 0  Miss 0  早 0  晚 0  逐音一致",
+    "结算  自动  FAST  1000000 分  最大连击 198  P 198  G 0  Miss 0  早 0  晚 0",
+    "结算  回放  FAST  1000000 分  最大连击 198  P 198  G 0  Miss 0  早 0  晚 0  逐音一致"
+  ]
+}

@@ -15,8 +15,8 @@ approval: Pending
 approver: null
 approval_date: null
 approval_evidence: null
-implementation_status: NotStarted
-validation_status: NotRun
+implementation_status: InProgress
+validation_status: Blocked
 release_status: NotAccepted
 canonical_spec: specs/product/harmony-runtime/spec.md
 requirements_version: 2

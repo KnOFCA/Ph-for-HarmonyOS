@@ -1,0 +1,6 @@
+{
+  "origin": "HDC uitest",
+  "hap": "B0457A34F7DF51C076BE91A1438282BC349F87A57F64C3665CEE52127E36B184",
+  "screen": "结算  手打  FAST  35294 分  最大连击 1  P 1  G 2  Miss 65  早 2  晚 1",
+  "log": "12-31 15:09:56.350 25459 25459 I A00001/com.knofca.pfh/PFHM2: finish mode=20 score=35294 p=1 g=2 miss=65 late=0 frame=1442160"
+}

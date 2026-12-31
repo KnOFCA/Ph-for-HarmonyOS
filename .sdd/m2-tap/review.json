@@ -1,0 +1,79 @@
+{
+  "verdict": "PASS",
+  "reviewer": "/root/m2_review",
+  "scope": "DAL-W20 M2 单谱 Tap 阶段退出复核。产品验收、正式批准与发布均未签署。",
+  "run": "1798701018795-caad8a59-4521-4176-86e8-4c420b8244b3.json",
+  "snapshot": "000edbbee5e77c3def10b7c30820c25e3ca09b1f9cd2ec906f185774f487df74",
+  "card": "07b196026599c72552f5991daaccfe1309f610829630cb867fc52cd7fbda6b9a",
+  "originalHap": "8B69CBC684207E4653A831E0B8354A9B543840CDB49019297EA2295D8CBAFAA4",
+  "fixedHap": "B0457A34F7DF51C076BE91A1438282BC349F87A57F64C3665CEE52127E36B184",
+  "method": [
+    "先核对未过期的运行记录，13 项通过，唯一阻塞是独立复核。两个子模块工作树干净。按系统规格、功能条款及路线图检查实现和断言。",
+    "独立执行现有 Release m2_test 的 chart、judge、replay，m1_test 的 audio、route、touch 及 timeline_test，全部通过。另复跑三项规格映射、m2-hand 两种路径、m2-device、m2-late 和两版 check_tablet_hap，结果通过。",
+    "核对本地备份原包和当前签名包 SHA256 与两组摘要一致。依据留存的设备日志片段、界面与用户观察复核。未重新构建、操作平板或重采原局。"
+  ],
+  "decisions": {
+    "T1": {
+      "state": "PASS",
+      "reason": "单调帧时钟、扣除预填充、40 ms 重排、曲尾有效输入与单次收束有主机断言。修复包自动和回放在 1441920、1442400 帧收束，日志迟到均为零。"
+    },
+    "T2": {
+      "state": "PASS",
+      "reason": "绘制与 Down 共享视口，映回 1600×900，按事件时刻求线姿态。M1 主机触摸回归通过。"
+    },
+    "T3": {
+      "state": "PASS",
+      "reason": "窗口两端及相邻 1 ns、半径、候选次序、连击及 810000 分样本通过。同拍双点由两次输入分别命中。"
+    },
+    "T4": {
+      "state": "PASS",
+      "reason": "固定谱 68 音、7 组同押，四拍预备后第 2 秒开始，10 秒、20 秒变速，水平线移动，29.88 秒末音的晚窗到 30 秒。非法谱与重载通过。"
+    },
+    "T5": {
+      "state": "PASS",
+      "reason": "已校正输入、中断、拒绝四种版本或标识失配、30/60/120 Hz 跳帧回放均通过。源码逐条比较 ID、等级、误差、分数及连击。两版 DAL-W20 自动和回放均 68 P、1000000 分。"
+    },
+    "hand": {
+      "state": "PASS",
+      "reason": "原包用户手打 56 P、11 G、1 Miss，复算 936764，最大连击 42。回放逐音一致，重试回手打开头，返回就绪。"
+    },
+    "late": {
+      "state": "PASS",
+      "reason": "原包回放含正误差而显示晚 0。修复版 timingText 取 lateHits，主机断言及独立 HDC 模拟局早 2 晚 1、队列迟到 0 验证分离。"
+    },
+    "sync": {
+      "state": "PASS",
+      "reason": "仅复核观察记录分离。用户报告声音先到，触控样本另列正负误差。按用户意愿暂缓偏移调整。"
+    }
+  },
+  "risks": [
+    "旧包真实晚命中总数无法从抽样恢复。修复包模拟点击只验证显示，未重复用户手打。原局未对单个 Miss 或各组同押逐一归因。",
+    "物理音画差未经仪器测量。M4 独立校准与后续 T8 待验证。M1 诊断十轮不能视为 M2 练习谱十轮。",
+    "结论只覆盖固定内置谱、局内回放及当前试玩流程。完整曲、WAV 加载、跨会话成绩、全生命周期和长稳验证不在本次结论内。"
+  ],
+  "hashes": {
+    ".sdd/m2-tap/runs/1798701018795-caad8a59-4521-4176-86e8-4c420b8244b3.json": "606b9be075c8023b06dc34e65cff727e92ce74dc5601a1e9eb3e4ce37d7f5df1",
+    ".sdd/m2-tap/device.json": "80781096f12c31aab7d5a85af704e237449a70ceddabd869353c00142f799608",
+    ".sdd/m2-tap/device-fixed.json": "fb75d28817c7c2002e4bb0e71ccb36acceabea5c56bb5c51b9b1fc12a434f683",
+    ".sdd/m2-tap/hand-150304.json": "6fa6436d5f7b5fe44d7e90f4f07ddb4d798ff47c81f0f42d393b8723b08a846c",
+    ".sdd/m2-tap/hand-replay.json": "6bf97db278e514deae87935b7907ecbf15517df90bf72144f44719b2cb1514a9",
+    ".sdd/m2-tap/hand-controls.json": "0ce6d75be864b7ced2ea801f94e23425b9f9046b7e935cb26adf706b5a5283f8",
+    ".sdd/m2-tap/synthetic-late.json": "21512ac6e0eae2756bc60f3c0d0127346a63f5000f7f73d21090eeda62a74878",
+    "src/entry/src/main/cpp/practice.h": "a6289e75c644d01e9e0866a7a9609bf131dff47eb7a1ff3a58ed3d1f802ef512",
+    "src/entry/src/main/cpp/tablet.cpp": "ddcd21673ebb1d43d521866fabcf50ca8035bc1c841b80f5b71c03c7091efc13",
+    "src/entry/src/main/cpp/diagnostic.h": "73ad4fdd96568bd4777a3793f32e5744f29e52e8662584ab6899d76cbf7a4881",
+    "src/entry/src/main/cpp/CMakeLists.txt": "d64737aac8e0f1fad1ef0007eb3c2e7d72a4ca645689f424eec09d4ce572d528",
+    "src/entry/src/main/cpp/bridge.cpp": "e214b4180af3ca8b64473740fa5887bce47eb920c4fb8a9241b4168dc7493abc",
+    "src/entry/src/main/cpp/timeline.h": "88ff9c3904cce6b9d27176261f8a17436cc3c2682e8ecfaca560fe20b082c6b8",
+    "src/entry/src/main/ets/pages/Index.ets": "330d01a84e7cd41905a6877f66f6d88c2ef59f0ea06428d97858c04bd79b891b",
+    "src/entry/src/main/ets/entryability/EntryAbility.ets": "39bcabbaa2571365aa75e3a04a20437ba107d99f9c928ff7141a8895a81de783",
+    "tests/m2_test.cpp": "e343736d22aa89ced9d4ebc7c2d11d36af7adf87dfb5b9e219e0dc6cd52ff940",
+    "tests/m2-device.mjs": "382dff1e9bf4dab4d316295bb2bdaac22349c038430d02e71986d7dcc05ee43c",
+    "tests/m2-hand.mjs": "27a38871d2fb5f30c06f18246fd85129c169a9d5a53007efb04e1c2bbbc97312",
+    "tests/m2-late.mjs": "038d61945fd192e48f6438df6fa262fd92566f15d8ab36318b0fb9957f46f6a1",
+    "tests/m1_test.cpp": "a60ec5d0c72bbf812f2d1c3276d595b653b7ed3e7843e4daa39aa0f0dcd84b8e",
+    "tests/timeline_test.cpp": "388a0655d33090f99599ccfe222a4dd008456f72d8d90ae8f067c18c9006ea86",
+    "tests/m0-contracts.test.mjs": "100d10abb5bf5f7a19483e6b82ca90723f860031c5421043318706fb1766e3f7",
+    "tests/check_tablet_hap.py": "c739c15c8bd4dae699b4a3bd1334819943e36bc38c614c3b924077bddfd4aa28"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "reviewer": "Codex 独立子 Agent /root/m0_reviewer",
+  "date": "2026-12-31",
+  "baseline": "2664892377ef92f8762dc47c063a86cae7140df6",
+  "run": "1798697251836-0b146b25-a242-4c14-a3a6-ccfedade43bc.json",
+  "source": "9411f863076c39d13ab09aa353a30c33271292b49f1108d2b51e59d5ff8ebeeb",
+  "decisions": {
+    "SYS-HRK": {
+      "state": "PASS",
+      "reason": "独立核对 framework 6bd5cc3 与 kernel 4341776 的 gitlink、HEAD 和干净工作树。复跑 Release timeline_test 退出 0，覆盖变速点和第 5 拍往返。两包 libentry.so 均为 AArch64 ELF64，包含 probeTimeline。原生异常转为 JS 错误，页面严格比较 3000 并区分两类失败。DAL-W20 冷启、2999、抛错、还原四行实测与 ab519b9 原始记录一致。",
+      "evidence": [
+        "tests/timeline_test.cpp",
+        "src/entry/src/main/cpp/timeline.h",
+        "src/entry/src/main/cpp/bridge.cpp",
+        "src/entry/src/main/ets/pages/Index.ets",
+        "VALIDATION.md"
+      ]
+    },
+    "SYS-M0": {
+      "state": "PASS",
+      "reason": "被复核的快照 9 项通过，仅待独立复核。另跑契约、归档、框架测试 7/7，三项 Reviewed 版本与 11 组追溯符合规格，系统和局部门禁有记录。设备登记为 DAL-W20、HarmonyOS 7、API 26，M0 未引入素材。两包检查通过，三处均仅 tablet。还原签名包 SHA-256 为 C0391CAC72D28336D247124C1658132CBF5B7906A81CF863A11365389092D4AF，与四场景末行匹配。应用入口、内核及检查器相对 ab519b9 无变更。T0 证据覆盖 SYS-M0。",
+      "evidence": [
+        "SPEC.md",
+        "TEST_PLAN.md",
+        "VALIDATION.md",
+        "tests/m0-contracts.test.mjs",
+        "tests/m0-evidence.mjs",
+        "tests/check_tablet_hap.py",
+        ".sdd/m0-baseline/runs/1798697251836-0b146b25-a242-4c14-a3a6-ccfedade43bc.json"
+      ]
+    }
+  },
+  "limitations": [
+    "本次为用户委托的独立 Agent 复核。四次设备观察来自既有实测记录，本人未重新装机或注入故障，仅对保留的还原签名包重算实测包哈希。",
+    "仅适用于上述工作树与 T0。刷新率和音频路由未见实测值，T0 不测帧率且不播放音频。未批准功能实施、产品验收或发布。归档后须由主 Agent 重跑整卡。"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "time": "2026-12-31T07:07:22.275Z",
+  "source": "3e863557d9fe066d26d89691057e1c72475f846a8bc6aa17a86c9685064ae60f",
+  "card": "353142a676461b4fcd5880df8c4310a7633aad622252e23271d1663b33105982",
+  "task": {
+    "goal": "DAL-W20 M2 单曲 Tap 30 秒试玩、结算、重试和会话内回放",
+    "outOfScope": "M3 多类型、外部谱和 WAV 导入、M4 成绩持久化与校准、正式验收发布。用户确认音画偏移调整留在 M4，本轮只记录观察",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机用例",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "编译主机断言",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T4 固定清单、30 秒预备拍变速同押移动线尾窗，非法谱拒绝并重载",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m2_chart",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T3 Down、±60/120 ms 相邻 ns、半径、候选顺序、连击、810000",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m2_judge",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T1/T5 乱序迟到、溢出、末窗单结算、自动满分、暂停与跨帧率逐项回放、版本拒绝",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m2_replay",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "HRK、M1 音频、路由及视口回归",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "^(timeline|m1_)",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "规格可追溯",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "签名包 tablet 及原生库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 自动演奏满分、末窗完成及回放一致，需运行当前包",
+        "argv": [
+          "node",
+          "tests/m2-device.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "原包 DAL-W20 手打含同押谱至结算，重试返回，分别记录用户音画观察和触控误差样本",
+        "argv": [
+          "node",
+          "tests/m2-hand.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "复核用户手打日志和界面、逐音回放，区分声音先到与命中偏早，保留同步风险",
+        "argv": [
+          "node",
+          "tests/m2-hand.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "原包晚数误显已复现，修复后按命中误差显示，队列迟到不计入晚数",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m2_judge",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "独立复核 M2 证据，需独立审查记录",
+        "argv": []
+      }
+    ]
+  },
+  "changed": false,
+  "state": "FAIL",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机用例",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "编译主机断言",
+      "state": "FAIL",
+      "code": 1,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T4 固定清单、30 秒预备拍变速同押移动线尾窗，非法谱拒绝并重载",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T3 Down、±60/120 ms 相邻 ns、半径、候选顺序、连击、810000",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T1/T5 乱序迟到、溢出、末窗单结算、自动满分、暂停与跨帧率逐项回放、版本拒绝",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "HRK、M1 音频、路由及视口回归",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "规格可追溯",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "签名包 tablet 及原生库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 自动演奏满分、末窗完成及回放一致，需运行当前包",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "原包 DAL-W20 手打含同押谱至结算，重试返回，分别记录用户音画观察和触控误差样本",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "复核用户手打日志和界面、逐音回放，区分声音先到与命中偏早，保留同步风险",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "原包晚数误显已复现，修复后按命中误差显示，队列迟到不计入晚数",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "独立复核 M2 证据，需独立审查记录",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    }
+  ]
+}

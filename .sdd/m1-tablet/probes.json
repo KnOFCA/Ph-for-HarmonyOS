@@ -1,0 +1,107 @@
+{
+  "model": "DAL-W20",
+  "overflow": [
+    "准备 frame=34080 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "输入溢出 · 请重试 frame=29760 audio=0 contacts=0 pending=0",
+    "准备 frame=29760 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "就绪 frame=38400 audio=0 contacts=0 pending=0"
+  ],
+  "late": [
+    "准备 frame=38400 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "late delta=1 pendingDelta=0 countDelta=0",
+    "就绪 frame=69360 audio=0 contacts=0 pending=0"
+  ],
+  "route": [
+    "准备 frame=67440 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "simulate route",
+    "暂停 frame=31920 audio=0 contacts=0 pending=0",
+    "resume frame=31920",
+    "准备 frame=31920 audio=0 contacts=0 pending=0",
+    "start base=31920",
+    "progress",
+    "就绪 frame=69360 audio=0 contacts=0 pending=0"
+  ],
+  "surface": [
+    "准备 frame=69360 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "destroy",
+    "暂停 frame=30960 audio=0 contacts=0 pending=0",
+    "release",
+    "release",
+    "view 3036 x 1400",
+    "context 3000",
+    "egl 3000 surface 1",
+    "resume frame=30960",
+    "准备 frame=30960 audio=0 contacts=0 pending=0",
+    "start base=30960",
+    "progress",
+    "就绪 frame=67440 audio=0 contacts=0 pending=0"
+  ],
+  "hap": "BA91510DBEB2B281F29FCC4BED605B3582A0439E253A277D671D6B74A06F72FF",
+  "cross": [
+    "准备 frame=69360 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "contacts=1 delayMs=5",
+    "contacts=2 delayMs=9",
+    "cross=2",
+    "up remaining=1",
+    "up remaining=0",
+    "就绪 frame=102720 audio=0 contacts=0 pending=0"
+  ],
+  "focus": [
+    "准备 frame=42960 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "inactive",
+    "暂停 frame=23280 audio=0 contacts=0 pending=0",
+    "resume frame=23280",
+    "准备 frame=23280 audio=0 contacts=0 pending=0",
+    "start base=23280",
+    "progress",
+    "就绪 frame=47760 audio=0 contacts=0 pending=0"
+  ],
+  "stall": [
+    "准备 frame=146640 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "freeze",
+    "ClockStall · 请重试 frame=26880 audio=0 contacts=0 pending=0",
+    "准备 frame=26880 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "就绪 frame=34080 audio=0 contacts=0 pending=0"
+  ],
+  "background": [
+    "准备 frame=55680 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "inactive",
+    "暂停 frame=16080 audio=0 contacts=0 pending=0",
+    "hidden",
+    "resume frame=16080",
+    "准备 frame=16080 audio=0 contacts=0 pending=0",
+    "start base=16080",
+    "progress",
+    "就绪 frame=42960 audio=0 contacts=0 pending=0"
+  ],
+  "cancel": [
+    "准备 frame=102720 audio=0 contacts=0 pending=0",
+    "start base=0",
+    "progress",
+    "contacts=1 delayMs=5",
+    "boundary cancelled=1 contacts=0",
+    "up remaining=0",
+    "cancel before=1 after=0",
+    "就绪 frame=108720 audio=0 contacts=0 pending=0"
+  ]
+}

@@ -20,3 +20,7 @@ test('PFH contracts and evidence remain available without legacy governance', ()
   for (const path of ['tools/sdd', 'tools/validation', 'specs/_template', 'sdd.config.json'])
     assert.ok(!existsSync(path), path)
 })
+
+test('kernel matches the staged gitlink', () => {
+  assert.equal(git('-C', 'kernel', 'rev-parse', 'HEAD'), git('rev-parse', ':kernel'))
+})

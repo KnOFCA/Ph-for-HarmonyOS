@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root/m3_review",
+  "verdict": "PASS",
+  "scope": "M3 内置《双轨》两档原型阶段退出复核。仅覆盖本次快照、版本和实测范围。",
+  "run": "1798717201212-72eb7a00-3de7-4b76-ab1a-5ca959de52d7.json",
+  "snapshot": "44be77a9350aa87fb49288fdec2fc2dff1d7066500effae19a52eee75e9da431",
+  "card": "fd69de58d215b48ee43501b756b68f371c8b95f14dcd1c4ccbea05bc44a5ea30",
+  "hap": "03ECA992C95C3935C1DE1139E9D4860C75A307EFFDEAAD169D9E714F322F3EB9",
+  "method": [
+    "先执行 node sdd.mjs status m3-song，快照有效，前 11 项通过，仅本项待复核。framework 和 kernel 工作树干净。",
+    "对照系统规格、演奏规则与路线图，审阅谱面编译、姿态、触点与回放调用路径及断言。独立重跑 Release 下 m2_test、m3_test 的 chart、judge、replay 六项，退出码均为 0。",
+    "比对签名包 SHA-256，重跑 m3-device、m3-feedback、m3-hand 证据检查，核对本轮用户本人确认。未操作设备。"
+  ],
+  "decisions": {
+    "T3": {"state":"PASS","reason":"Tap 窗口、半径、候选顺序和 810000 分回归通过。接取覆盖和晚入、同指滑动 45 单位与 50 ms 边界、长按 80 ms 离线与提前释放、取消、暂停、换指、旋转及交叉均有行为断言，逐音只结算一次。"},
+    "T4": {"state":"PASS","reason":"内置 78 秒音轨校验 48 kHz 双声道 PCM16 标准头，两谱共用拍时，双线插值与变速点通过。覆盖非法谱、损坏和截断 WAV、180 秒与超一帧、尾窗刚好与少一帧，随后可加载正常谱。"},
+    "T5": {"state":"PASS","reason":"两档均自动满分。校正后含暂停记录在 30、60、120 Hz 随机跳帧下逐项比较 ID、等级、误差、得分和连击。跨谱及四个标识失配均拒绝。"},
+    "device": {"state":"PASS","reason":"签名包及关键源码哈希与 device.json 相符。DAL-W20 API 26、60 Hz、FAST 的四次结算各有对应界面与日志，至少达到 3745920 帧。普通 90P、进阶 198P，回放均逐音一致。"},
+    "hand": {"state":"PASS","reason":"用户明确确认两档手打完曲，形状辨识、同押、移动长按以及暂停、重试、返回均正常。与 hand.json、feedback.json 一致，未推定手打分数。"}
+  },
+  "risks": [
+    "静止触点相对移动线的覆盖按 1 ms 步长采样，不据此保证连续轨迹的亚毫秒越界精度。",
+    "原型手打基于用户观察，未独立测量音画偏移。校准留在 M4，长时性能和定量同步留在 M5。",
+    "谱面打磨与点击反馈按用户意见暂缓。素材源文件哈希为首次构建后补登。"
+  ],
+  "productAcceptance": "Pending",
+  "release": "NotAccepted"
+}

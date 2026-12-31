@@ -1,0 +1,36 @@
+{
+  "api": 26,
+  "model": "DAL-W20",
+  "ends": [
+    "end FAST round=1 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=2 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=3 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=4 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=5 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=6 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=7 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=8 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=9 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=10 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=1 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=2 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=3 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=4 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=5 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=6 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=7 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=8 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=9 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=10 frame=146640 last=144000 count=2 late=0 flash=6"
+  ],
+  "hap": "BA91510DBEB2B281F29FCC4BED605B3582A0439E253A277D671D6B74A06F72FF",
+  "sources": {
+    "ets/entryability/EntryAbility.ets": "39BCABBAA2571365AA75E3A04A20437BA107D99F9C928FF7141A8895A81DE783",
+    "cpp/bridge.cpp": "E214B4180AF3CA8B64473740FA5887BCE47EB920C4FB8A9241B4168DC7493ABC",
+    "cpp/diagnostic.h": "B13511EA72330A8F1AB95D787FF3BBF9373DF41024938EB5CC4FD69A537AB93C",
+    "cpp/tablet.cpp": "69A395008C50AB6EE556B01259DA3ADACCD07A5B5654F8B5C1DDC938295D228D",
+    "module.json5": "8B93BB8B4B200C0D4A973F30C77378685043C378D84C8B60598C15559B0A31CB",
+    "ets/pages/Index.ets": "1096D467FA2EC099948547F9764DE8C2CFB1F728884562B7F89221ACF533A9C2",
+    "cpp/CMakeLists.txt": "F189A337A85B1D2E274D30EE1E1A8AC31864576BEB4AE263DEBFDAA0D7AF0B47"
+  }
+}

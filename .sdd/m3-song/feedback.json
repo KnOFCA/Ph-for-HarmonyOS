@@ -1,0 +1,9 @@
+{
+  "model": "DAL-W20",
+  "hap": "03ECA992C95C3935C1DE1139E9D4860C75A307EFFDEAAD169D9E714F322F3EB9",
+  "source": "本轮用户对已安装 M3 试玩版的反馈",
+  "prototype": "原型试玩可接受，功能无可见问题",
+  "deferred": ["谱面打磨", "点击反馈"],
+  "productAcceptance": "Pending",
+  "release": "NotAccepted"
+}

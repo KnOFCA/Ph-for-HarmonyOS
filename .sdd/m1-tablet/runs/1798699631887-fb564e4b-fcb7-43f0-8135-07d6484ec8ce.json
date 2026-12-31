@@ -1,0 +1,402 @@
+{
+  "time": "2026-12-31T06:47:14.398Z",
+  "source": "ba9b8aba46974e1cfc575004a706baf9ae90ecc991bb8e03a98330eb2de454dd",
+  "card": "c5f11d052721d76314a43fee80e07a95cf9dd7265d7c4c6a6199dafd44ae5fd7",
+  "task": {
+    "goal": "M1 在 DAL-W20 验证 OHAudio 帧时钟、闪标、触摸和暂停，保留 HRK 自检。本轮修复 REQ-003 FAST 耳机切外放漏停，复测 FAST 与 NORMAL，保留失败样本",
+    "outOfScope": "M2 计分结算、完整 T6/T8、产品验收及发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机测试",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "编译主机用例",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T1 预填充、重锚、偏移、40 ms 末窗乱序、迟到、单次结束和停滞",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m1_audio",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T2 三比例与安全区往返≤1px、黑边、交叉、四指、取消及溢出清理",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m1_touch",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 两通路各十轮核对播放帧、末窗和唯一结束，无超时",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m1-evidence.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "真人确认 FAST、NORMAL 外放每轮 6 次短音与闪标一致，暂停静音、续播正常，设备按原帧恢复",
+        "argv": [
+          "node",
+          "tests/m1-manual.mjs",
+          "audio"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "真人四指同押后逐个归零，双指完整换边，单指越界只取消一次，滑回无残留",
+        "argv": [
+          "node",
+          "tests/m1-manual.mjs",
+          "touch"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "FAST 前台真实耳机转外放时自动停播冻结，手动继续后按原帧重锚，无重叠播放",
+        "argv": [
+          "node",
+          "tests/m1-manual.mjs",
+          "route"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-manual.mjs",
+          "normalRoute"
+        ],
+        "expect": "NORMAL 前台耳机转外放时停播，手动继续后按原帧恢复外放"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "stall",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "冻结播放帧后 ClockStall 且重试可播放"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "overflow",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "超过 256 项时中断并清空队列，重试成功"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "late",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "水位前事件仅增加迟到计数"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "surface",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "销毁重建 EGL 后保持暂停，确认继续才重锚"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "background",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "后台返回仍冻结，继续后重锚"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "focus",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "独立失焦后冻结，继续后重锚"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "cross",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "系统注入双指交叉，两个 ID 分别到达对侧并释放"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "cancel",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "越界取消一次，系统 Cancel 分支清空触点"
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "route",
+          ".sdd/m1-tablet/route-fix/probes.json"
+        ],
+        "expect": "模拟换路通知停播，确认继续后重锚"
+      },
+      {
+        "kind": "regression",
+        "expect": "回归 HRK 和诊断",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "回归规格映射",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "回归签名包 tablet 和原生库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "-R",
+          "m1_route",
+          "--no-tests=error",
+          "--output-on-failure"
+        ],
+        "expect": "渲染器漏报、轮间换路、同类型新设备、查询失败和中断均阻止继续，仅显式确认可重新绑定"
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机测试",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "编译主机用例",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T1 预填充、重锚、偏移、40 ms 末窗乱序、迟到、单次结束和停滞",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T2 三比例与安全区往返≤1px、黑边、交叉、四指、取消及溢出清理",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 两通路各十轮核对播放帧、末窗和唯一结束，无超时",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "真人确认 FAST、NORMAL 外放每轮 6 次短音与闪标一致，暂停静音、续播正常，设备按原帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "真人四指同押后逐个归零，双指完整换边，单指越界只取消一次，滑回无残留",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "FAST 前台真实耳机转外放时自动停播冻结，手动继续后按原帧重锚，无重叠播放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "NORMAL 前台耳机转外放时停播，手动继续后按原帧恢复外放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "冻结播放帧后 ClockStall 且重试可播放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "超过 256 项时中断并清空队列，重试成功",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "水位前事件仅增加迟到计数",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "销毁重建 EGL 后保持暂停，确认继续才重锚",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "后台返回仍冻结，继续后重锚",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "独立失焦后冻结，继续后重锚",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "系统注入双指交叉，两个 ID 分别到达对侧并释放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "越界取消一次，系统 Cancel 分支清空触点",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "模拟换路通知停播，确认继续后重锚",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "回归 HRK 和诊断",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "回归规格映射",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "回归签名包 tablet 和原生库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "渲染器漏报、轮间换路、同类型新设备、查询失败和中断均阻止继续，仅显式确认可重新绑定",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

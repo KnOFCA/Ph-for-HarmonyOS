@@ -1,0 +1,183 @@
+{
+  "time": "2026-12-31T06:10:18.974Z",
+  "source": "11ea54fd8b41b7a8fdad4cdb81f8b56a22f76f35ba863ca13856e5f8d78841d6",
+  "card": "eedf993de283239612193a05b20cf3db0c0b32bd5365984a79fb27393bb702f3",
+  "task": {
+    "goal": "复核 SYS-HRK 与 SYS-M0，核验独立复核结论并归档 M0",
+    "outOfScope": "不代签、不更改签名配置、不启动 M1、不产品验收或发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "三项 Reviewed 规格版本与 11 组需求、验收、任务、用例和系统测试编号一致",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "两个子模块 HEAD 与 gitlink 相符且无修改",
+        "argv": [
+          "node",
+          "--test",
+          "tests/framework-lite.test.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "配置 HRK 主机测试成功",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "编译 Release 时间轴测试成功",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "起点、变速前、变速点往返及第 5 拍 3000 ms 通过",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "signed HAP 三处仅 tablet，arm64 库与字节码非空",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "unsigned HAP 三处仅 tablet，arm64 库与字节码非空",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-unsigned.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "核对 DAL-W20 四次实测摘要与还原包哈希，确认应用与验证器沿用实测版本",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-evidence.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "独立复核记录对应原 T0 快照，覆盖设备和素材登记、四次实测、版本及回归，SYS-HRK 和 SYS-M0 均为 PASS",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-review.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "Lite 快照、阻塞及子模块异常回归通过",
+        "argv": [
+          "node",
+          "--test",
+          "sdd.test.mjs"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "三项 Reviewed 规格版本与 11 组需求、验收、任务、用例和系统测试编号一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "两个子模块 HEAD 与 gitlink 相符且无修改",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "配置 HRK 主机测试成功",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "编译 Release 时间轴测试成功",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "起点、变速前、变速点往返及第 5 拍 3000 ms 通过",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "signed HAP 三处仅 tablet，arm64 库与字节码非空",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "unsigned HAP 三处仅 tablet，arm64 库与字节码非空",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "核对 DAL-W20 四次实测摘要与还原包哈希，确认应用与验证器沿用实测版本",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "独立复核记录对应原 T0 快照，覆盖设备和素材登记、四次实测、版本及回归，SYS-HRK 和 SYS-M0 均为 PASS",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "Lite 快照、阻塞及子模块异常回归通过",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

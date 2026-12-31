@@ -1,0 +1,264 @@
+{
+  "time": "2026-12-31T11:41:40.837Z",
+  "source": "63dc64b39b92550cbe1e7ef268e1acd989366219c70eaa7b40db9e56c8294412",
+  "card": "0b865a1a2f3bf381dba7bff12b833ede256f81c6fc818bcf6fe272d102c177e1",
+  "task": {
+    "goal": "M3 原创曲双轨，两档四音符双旋转线，DAL-W20 完曲与确定性回放",
+    "outOfScope": "M4 校准、持久化及完整曲库，M5 性能，导入、正式验收及发布。按本轮用户反馈推迟谱面打磨、点击反馈等 QoL 调整",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "构建断言",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T4 双谱共享完整 WAV、变速与旋转插值，损坏或超长音频及非法谱定位并可重载",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_chart"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T3 接取覆盖、滑动阈值与重激活、长按绑定移动宽限及中断仅一次",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_judge"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T5 两档自动满分，偏移中断与跳帧回放逐音一致，跨谱拒绝",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_replay"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "HRK、M1、M2 含 Tap 边界与回放",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "^(timeline|m1_|m2_)"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "规格追溯",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "本版 tablet HAP 与 arm64 库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 同包两档自动满分、回放逐音一致，曲尾各一次结算，需设备记录",
+        "argv": [
+          "node",
+          "tests/m3-device.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "记录当前包的原型试玩意见、延期项与产品验收边界",
+        "argv": [
+          "node",
+          "tests/m3-feedback.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 真人两档完曲，形状可辨、同押及移动长按可达、暂停重试返回，需用户反馈",
+        "argv": [
+          "node",
+          "tests/m3-hand.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "需独立复核 T3–T5 和真机证据",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m3-review.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "M3 归档同步索引与三项功能记录，保留原型边界和延期项",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m3-archive.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "保留 M2 归档、偏移风险和既有审批边界",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m2-archive.mjs"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "构建断言",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T4 双谱共享完整 WAV、变速与旋转插值，损坏或超长音频及非法谱定位并可重载",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T3 接取覆盖、滑动阈值与重激活、长按绑定移动宽限及中断仅一次",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T5 两档自动满分，偏移中断与跳帧回放逐音一致，跨谱拒绝",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "HRK、M1、M2 含 Tap 边界与回放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "规格追溯",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "本版 tablet HAP 与 arm64 库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 同包两档自动满分、回放逐音一致，曲尾各一次结算，需设备记录",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "记录当前包的原型试玩意见、延期项与产品验收边界",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 真人两档完曲，形状可辨、同押及移动长按可达、暂停重试返回，需用户反馈",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "需独立复核 T3–T5 和真机证据",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "M3 归档同步索引与三项功能记录，保留原型边界和延期项",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "保留 M2 归档、偏移风险和既有审批边界",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

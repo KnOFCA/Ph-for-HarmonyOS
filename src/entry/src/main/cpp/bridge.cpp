@@ -1,6 +1,7 @@
 #include "napi/native_api.h"
 #include "timeline.h"
 
+void RegisterTablet(napi_env, napi_value);
 namespace {
 napi_value Probe(napi_env env, napi_callback_info) {
     napi_value result;
@@ -24,6 +25,7 @@ napi_value Init(napi_env env, napi_value exports) {
         napi_throw_error(env, nullptr, "Cannot register probeTimeline");
         return nullptr;
     }
+    RegisterTablet(env, exports);
     return exports;
 }
 

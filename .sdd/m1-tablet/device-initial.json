@@ -1,0 +1,36 @@
+{
+  "ends": [
+    "end FAST round=1 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=2 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=3 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end FAST round=4 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=5 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end FAST round=6 frame=146400 last=144000 count=2 late=0 flash=6",
+    "end FAST round=7 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end FAST round=8 frame=145920 last=144000 count=2 late=0 flash=6",
+    "end FAST round=9 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end FAST round=10 frame=146160 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=1 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=2 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=3 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=4 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=5 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=6 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=7 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=8 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=9 frame=146640 last=144000 count=2 late=0 flash=6",
+    "end NORMAL round=10 frame=146640 last=144000 count=2 late=0 flash=6"
+  ],
+  "model": "DAL-W20",
+  "api": 26,
+  "sources": {
+    "module.json5": "8B93BB8B4B200C0D4A973F30C77378685043C378D84C8B60598C15559B0A31CB",
+    "cpp/tablet.cpp": "3B386DAE5E0508FD0784E43BBA1DBDB6C1AA486CD4239820B3A899BE10FCF570",
+    "ets/pages/Index.ets": "1D736425BC3C1C2FF13FE631F18AA2D2BC98812654D8C60E9D38366FDDC2D316",
+    "cpp/diagnostic.h": "B13511EA72330A8F1AB95D787FF3BBF9373DF41024938EB5CC4FD69A537AB93C",
+    "cpp/CMakeLists.txt": "F189A337A85B1D2E274D30EE1E1A8AC31864576BEB4AE263DEBFDAA0D7AF0B47",
+    "cpp/bridge.cpp": "E214B4180AF3CA8B64473740FA5887BCE47EB920C4FB8A9241B4168DC7493ABC",
+    "ets/entryability/EntryAbility.ets": "244EB06CE1EA54F09F56DA49D0370D371BE9398022F4B52BDE2231AF3A8B7877"
+  },
+  "hap": "AF29C6DDC14DFF16CC98AB2CF946D061F243C86C094FCE922B9D47222600ADA8"
+}

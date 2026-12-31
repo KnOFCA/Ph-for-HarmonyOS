@@ -1,0 +1,208 @@
+{
+  "time": "2026-12-31T11:24:13.679Z",
+  "source": "bc8194412e6fd57c2f0f1db62a8ab92de5e290ba3a95db25316e36f2fd49459c",
+  "card": "77d9476ae06187ac074b301ecba5a2c4d22a21a75fe28b93a079aa7543a9d67f",
+  "task": {
+    "goal": "M3 原创曲双轨，两档四音符双旋转线，DAL-W20 完曲与确定性回放",
+    "outOfScope": "M4 校准、持久化及完整曲库，M5 性能，导入、正式验收及发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "构建断言",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T4 双谱共享完整 WAV、变速与旋转插值，损坏或超长音频及非法谱定位并可重载",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_chart"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T3 接取覆盖、滑动阈值与重激活、长按绑定移动宽限及中断仅一次",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_judge"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T5 两档自动满分，偏移中断与跳帧回放逐音一致，跨谱拒绝",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m3_replay"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "HRK、M1、M2 含 Tap 边界与回放",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "^(timeline|m1_|m2_)"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "规格追溯",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "本版 tablet HAP 与 arm64 库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 同包两档自动满分、回放逐音一致，曲尾各一次结算，需设备记录",
+        "argv": [
+          "node",
+          "tests/m3-device.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 真人两档完曲，形状可辨、同押及移动长按可达、暂停重试返回，需用户反馈",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "需独立复核 T3–T5 和真机证据",
+        "argv": []
+      }
+    ]
+  },
+  "changed": false,
+  "state": "BLOCKED",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "构建断言",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T4 双谱共享完整 WAV、变速与旋转插值，损坏或超长音频及非法谱定位并可重载",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T3 接取覆盖、滑动阈值与重激活、长按绑定移动宽限及中断仅一次",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T5 两档自动满分，偏移中断与跳帧回放逐音一致，跨谱拒绝",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "HRK、M1、M2 含 Tap 边界与回放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "规格追溯",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "本版 tablet HAP 与 arm64 库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 同包两档自动满分、回放逐音一致，曲尾各一次结算，需设备记录",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 真人两档完曲，形状可辨、同押及移动长按可达、暂停重试返回，需用户反馈",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "需独立复核 T3–T5 和真机证据",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    }
+  ]
+}

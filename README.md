@@ -1,8 +1,8 @@
 # PFH
 
-HarmonyOS DAL-W20 平板 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。当前仅验证时间轴，不启动音频或玩法会话。
+HarmonyOS DAL-W20 平板 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。首页保留时间轴自检，可选择 [M3《双轨》普通或进阶](docs/M3-song.md)，也可启动 [M2 单曲练习](docs/M2-tap.md)、自动演奏和局内回放。原有脉冲音频、闪标与多指测试位于「M1 诊断」。
 
-平板音游处于 [M0 契约与基线阶段](docs/ROADMAP.md)。[功能规格索引](SPEC.md#4-功能索引) · [T0 进展](VALIDATION.md)
+[M0 契约与基线](docs/ROADMAP.md)已归档，[M1 平板诊断](specs/product/harmony-runtime/validation.md)已通过[独立复核](.sdd/m1-tablet/review.json)并归档。[M2 单曲试玩](.sdd/m2-tap/review.json)已复核归档。[M3 双轨](.sdd/m3-song/review.json)已复核归档。[功能规格索引](SPEC.md#4-功能索引) · [T0 至 M3 验证记录](VALIDATION.md)
 
 ## 构建
 

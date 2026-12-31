@@ -1,0 +1,45 @@
+{
+  "reviewer": "/root/m1_reviewer",
+  "date": "2026-12-31",
+  "state": "PASS",
+  "scope": "M1 可退出。仅限 T1、T2 及 REQ-003 暂停重锚子集。",
+  "baseline": "2664892377ef92f8762dc47c063a86cae7140df6",
+  "run": "1798699631887-fb564e4b-fcb7-43f0-8135-07d6484ec8ce.json",
+  "source": "ba9b8aba46974e1cfc575004a706baf9ae90ecc991bb8e03a98330eb2de454dd",
+  "failure": "1798699038598-9b2e5df5-3648-41d0-a325-301796c0ad17.json",
+  "hap": "A9E870D77BCFCF483CCBF8FFD89B3B4FB69B829B6D686D8C70A17FE1A4D26FDE",
+  "method": [
+    "只读复核既有 22 项 PASS 快照，两个子模块干净。独立执行 Release m1_test 的 audio、touch、route，以及设备摘要、4 项人工记录和 9 项场景检查，均通过。未重新构建或操作平板。",
+    "修复版三个摘要的 HAP 哈希与当前签名包相符，7 项源码匹配。修复版 203 条与旧版 112 条人工事件分别可在本地 HDC 日志定位。"
+  ],
+  "decisions": {
+    "T1": {
+      "state": "PASS",
+      "reason": "双通路各 10 轮，末窗 2 项、迟到 0、闪标 6、唯一结束，24 次暂停重锚一致。停滞及迟到注入通过。"
+    },
+    "T2": {
+      "state": "PASS",
+      "reason": "视口主机断言通过，真人四指归零、完整换边、越界取消与溢出重试均有证据。"
+    },
+    "T6-M1": {
+      "state": "PASS",
+      "reason": "后台、独立失焦、画面重建、模拟与真实换路的暂停重锚子集通过。"
+    },
+    "P0": {
+      "state": "PASS",
+      "reason": "旧 FAST 换路后第 3–6 轮未停。新包 FAST、NORMAL 前台 NEARLINK 转 SPEAKER，均无失焦和模拟通知，检测时 notified=0。分别在 53760、72720 帧停播并清触点，4.601、3.650 秒后用户确认，从原帧恢复，无重音。自动换轮前后检查原设备。"
+    }
+  },
+  "limits": [
+    "轮间物理断开为追加恢复计划，尚缺重建瞬间真机验证。主机仅覆盖 OutputGuard，建议纳入 M4 完整 T6。",
+    "M2 计分结算、M4 完整生命周期、M5 同步仪测及稳定性、产品验收与发布均不在复核范围。"
+  ],
+  "hashes": {
+    "runs/1798699631887-fb564e4b-fcb7-43f0-8135-07d6484ec8ce.json": "8f4a5440d5bbe642affc6f0e9a7734fe556e77df7e6d1cf34c03e096b6a1d426",
+    "runs/1798699038598-9b2e5df5-3648-41d0-a325-301796c0ad17.json": "96e8be9de284af587ed9240da6f7411c5644431d87e8d2ae1899f280445f6054",
+    "manual-20261231.json": "dac94ee380b70500445f1d45fef93d1852d8741bf8a79a09d8dd0816883e1a07",
+    "route-fix/device.json": "314e9d8df02528c30e2e53d11946fe033cfb116a7d9d91554814300b0d78418c",
+    "route-fix/manual.json": "58e109078ce29c28ea966eed1bebe952322b00258c36134785337005210bf2cf",
+    "route-fix/probes.json": "755b275cdd886c702ba2aca6dd0771bd317432f96e85a1fdd3b70a002c58c72e"
+  }
+}

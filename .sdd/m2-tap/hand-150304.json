@@ -1,0 +1,7 @@
+{
+  "model": "DAL-W20",
+  "hap": "8B69CBC684207E4653A831E0B8354A9B543840CDB49019297EA2295D8CBAFAA4",
+  "screen": "结算  手打  FAST  936764 分  最大连击 42  P 56  G 11  Miss 1  早 57  晚 0",
+  "log": "12-31 15:03:04.873 19532 19532 I A00001/com.knofca.pfh/PFHM2: finish mode=20 score=936764 p=56 g=11 miss=1 late=0 frame=1442400",
+  "observation": "体感有一定音画不同步。"
+}
