@@ -18,7 +18,13 @@ test('DAL-W20 archived T0 observations and restored artifact', () => {
   const hap = readFileSync('src/entry/build/default/outputs/default/entry-default-signed.hap')
   assert.equal(createHash('sha256').update(hap).digest('hex').toUpperCase(), rows[3][3])
   // Reuse observations only while the tracked application and probe inputs match.
-  const paths = ['src/entry', 'src/AppScope', 'kernel', 'tests/check_tablet_hap.py']
+  // The archived commit predates the move to external/.
+  const revision = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+  const kernel = revision('rev-parse', baseline + ':kernel')
+  assert.equal(revision('rev-parse', ':external/kernel'), kernel)
+  assert.equal(revision('-C', 'external/kernel', 'rev-parse', 'HEAD'), kernel)
+  assert.equal(revision('-C', 'external/kernel', 'status', '--porcelain'), '')
+  const paths = ['src/entry', 'src/AppScope', 'tests/check_tablet_hap.py']
   execFileSync('git', ['diff', '--exit-code', '--name-only', baseline, '--', ...paths])
   assert.equal(execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', ...paths],
     { encoding: 'utf8' }), '')

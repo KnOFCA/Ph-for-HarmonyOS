@@ -1,0 +1,120 @@
+{
+  "time": "2026-12-31T11:52:06.173Z",
+  "source": "a99532ac4b2e69c18fd55d153c2c3c798ce37ac2a621f55384cf4b8604b0dc2d",
+  "card": "5ef3cdda1903a4308ac18d35bb6db40afc6086530d10d440dfdf5b24058b9cc6",
+  "task": {
+    "goal": "将两个独立子模块迁至 external 下，保留版本和跟踪分支，更新构建、同步、验证和文档引用。",
+    "outOfScope": "不升级依赖，不改应用行为、本机签名、历史证据或发布状态。",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "两个新路径均为已初始化的独立 gitlink，分支和同步基线正确，旧路径退出索引",
+        "argv": [
+          "node",
+          "--test",
+          "tests/framework-lite.test.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "基线匹配时从新目录读取框架并正常退出",
+        "argv": [
+          "python",
+          "sync_framework.py"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "主机工程能从新目录加载 HRK",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-external"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "Release 编译链接所有主机测试",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-external",
+          "--config",
+          "Release",
+          "--parallel",
+          "4"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "时间轴及 M1 至 M3 主机行为测试通过",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-external",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "SDD 生命周期和子模块快照保护通过",
+        "argv": [
+          "node",
+          "--test",
+          "sdd.test.mjs"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "两个新路径均为已初始化的独立 gitlink，分支和同步基线正确，旧路径退出索引",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "基线匹配时从新目录读取框架并正常退出",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "主机工程能从新目录加载 HRK",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "Release 编译链接所有主机测试",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "时间轴及 M1 至 M3 主机行为测试通过",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "SDD 生命周期和子模块快照保护通过",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

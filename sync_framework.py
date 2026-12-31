@@ -4,14 +4,15 @@ import os
 import subprocess
 
 os.chdir(Path(__file__).resolve().parent)
+framework = Path("external/framework")
 revision = Path(".framework-revision")
 
 
 def upstream(*args):
-    return subprocess.check_output(["git", "-C", "framework", *args])
+    return subprocess.check_output(["git", "-C", framework, *args])
 
 
-if not Path(".git").exists() or not Path("framework/.git").exists():
+if not Path(".git").exists() or not (framework / ".git").exists():
     raise SystemExit("Initialize the framework submodule first.")
 base = revision.read_text(encoding="ascii").strip()
 head = upstream("rev-parse", "HEAD").decode().strip()

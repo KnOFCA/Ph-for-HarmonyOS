@@ -18,7 +18,7 @@ python tests/check_tablet_hap.py src/entry/build/default/outputs/default/entry-d
 
 ## 回归
 
-Windows 使用 Visual Studio 2022、CMake 3.20+ 和 Git。SDD Lite 需要 Node.js 22+，见[任务卡说明](framework/README.md)。
+Windows 使用 Visual Studio 2022、CMake 3.20+ 和 Git。SDD Lite 需要 Node.js 22+，见[任务卡说明](external/framework/README.md)。
 
 ```sh
 cmake -S src/entry/src/main/cpp -B build/host-src
@@ -33,7 +33,7 @@ git diff --submodule
 
 主仓库锁定两个 gitlink。每次从干净工作树选择一组操作，回归并审查差异后单独提交。正常克隆使用上面的初始化命令即可复现固定版本。
 
-- HRK 跟踪 master。运行 `git submodule update --remote -- kernel`，回归后 `git add kernel`。CMake 直接读取该子模块。
-- 框架跟踪 lite。运行 `git submodule update --remote -- framework`，再运行 `python sync_framework.py`。主仓库的 sdd.mjs 为子模块增加版本和工作树检查。脚本按上一次同步提交应用上游增量，冲突时停止。审查上游配置和模板变化，按需适配实际工程，连同 framework 指针、.framework-revision 和迁移差异一起纳管。仅更新指针不会刷新根工具。
+- HRK 跟踪 master。运行 `git submodule update --remote -- external/kernel`，回归后 `git add external/kernel`。CMake 直接读取该子模块。
+- 框架跟踪 lite。运行 `git submodule update --remote -- external/framework`，再运行 `python sync_framework.py`。主仓库的 sdd.mjs 为子模块增加版本和工作树检查。脚本按上一次同步提交应用上游增量，冲突时停止。审查上游配置和模板变化，按需适配实际工程，连同 `external/framework` 指针、.framework-revision 和迁移差异一起纳管。仅更新指针不会刷新根工具。
 
 [开发协议](AGENTS.md) · [系统规格](SPEC.md) · [系统设计](DESIGN.md) · [任务](TASKS.md) · [验证](VALIDATION.md)
