@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+project(pfh LANGUAGES CXX)
+
+get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../../.." ABSOLUTE)
+if(NOT EXISTS "${ROOT}/kernel/CMakeLists.txt")
+  message(FATAL_ERROR "Run git submodule update --init --recursive from the project root")
+endif()
+# The OHOS SDK passes --gcc-toolchain even for Clang-only builds.
+if(OHOS AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  add_compile_options(-Wno-unused-command-line-argument)
+endif()
+add_subdirectory("${ROOT}/kernel" "${CMAKE_CURRENT_BINARY_DIR}/hrk")
+
+if(OHOS)
+  add_library(entry SHARED bridge.cpp)
+  target_link_libraries(entry PRIVATE hrk_runtime hrk_timeline libace_napi.z.so)
+else()
+  enable_testing()
+  add_executable(timeline_test "${ROOT}/tests/timeline_test.cpp")
+  target_include_directories(timeline_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+  target_link_libraries(timeline_test PRIVATE hrk_runtime hrk_timeline)
+  add_test(NAME timeline COMMAND timeline_test)
+endif()

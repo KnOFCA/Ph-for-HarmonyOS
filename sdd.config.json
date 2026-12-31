@@ -1,0 +1,23 @@
+{
+  "L3": "delegated",
+  "L4": "delegated",
+  "projectFiles": [
+    "docs/TOOLCHAIN.md",
+    "docs/workflow/remote-build/WORKFLOW.md",
+    "tools/harmony/harmony_build.py",
+    "tools/harmony/README.md",
+    "src/AppScope/app.json5",
+    "src/build-profile.json5",
+    "src/hvigorfile.ts",
+    "src/hvigor/hvigor-config.json5",
+    "src/entry/build-profile.json5",
+    "src/entry/src/main/module.json5",
+    "src/entry/src/main/cpp/CMakeLists.txt",
+    "src/entry/src/main/cpp/bridge.cpp",
+    "src/entry/src/main/ets/pages/Index.ets",
+    "tests/timeline_test.cpp",
+    ".gitmodules",
+    ".framework-revision",
+    "sync_framework.py"
+  ]
+}
