@@ -1,8 +1,8 @@
 # PFH
 
-HarmonyOS 手机端 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。当前仅验证时间轴，不启动音频或玩法会话。
+HarmonyOS DAL-W20 平板 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。当前仅验证时间轴，不启动音频或玩法会话。
 
-双端音游处于 [M0 契约与基线阶段](docs/ROADMAP.md)。[功能规格索引](SPEC.md#4-功能索引) · [T0 进展](VALIDATION.md)
+平板音游处于 [M0 契约与基线阶段](docs/ROADMAP.md)。[功能规格索引](SPEC.md#4-功能索引) · [T0 进展](VALIDATION.md)
 
 ## 构建
 
@@ -11,10 +11,10 @@ HarmonyOS 手机端 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 Ti
 ```powershell
 git submodule update --init --recursive
 python tools/harmony/harmony_build.py --project src --deveco 'D:/ophm/DevEco Studio' --module entry@default --task assembleHap
-python -m zipfile -l src/entry/build/default/outputs/default/entry-default-unsigned.hap
+python tests/check_tablet_hap.py src/entry/build/default/outputs/default/entry-default-unsigned.hap
 ```
 
-检查包内的 libs/arm64-v8a/libentry.so 和 ets/modules.abc。真机运行前在 DevEco Studio 本地配置签名。勿提交签名材料。故障回归时临时让 probeTimeline 抛出错误，确认页面提示“时间轴调用失败”，再还原测试改动。
+检查器核对包内的 libs/arm64-v8a/libentry.so、ets/modules.abc 以及三处仅 tablet 的设备声明。真机运行前在 DevEco Studio 本地配置签名，确保 default 产品引用对应 signingConfig。对实际安装的 entry-default-signed.hap 也运行同一检查器。勿提交签名材料。故障回归时分别让 probeTimeline 返回非 3000 数值和抛出错误，先确认“时间轴校验失败”，再确认页面提示“时间轴调用失败”。还原后重新构建并安装正常包复测。
 
 ## 回归
 
@@ -24,7 +24,7 @@ Windows 使用 Visual Studio 2022、CMake 3.20+ 和 Git Bash。治理检查需�
 cmake -S src/entry/src/main/cpp -B build/host-src
 cmake --build build/host-src --config Release
 ctest --test-dir build/host-src -C Release --output-on-failure
-bash tools/sdd/check.sh --level L4 --system SYS-INIT
+bash tools/sdd/check.sh --level L4 --system SYS-RHYTHM
 git submodule status
 git diff --submodule
 ```

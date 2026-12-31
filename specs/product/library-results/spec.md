@@ -19,14 +19,14 @@ implementation_status: NotStarted
 validation_status: NotRun
 release_status: NotAccepted
 canonical_spec: specs/product/library-results/spec.md
-requirements_version: 1
+requirements_version: 2
 ---
 
 # 曲库与成绩
 
 ## 范围与契约
 
-适用[系统规格](../../../SPEC.md) §3、§5。仅访问内置清单和本地沙箱。横屏安全区宽 ≥840 vp 时列表与详情并排，否则逐页进入。无法完整显示暂停、恢复及退出控件时保持暂停，提示扩大窗口。无账号、导入或云恢复。
+本版仅在 DAL-W20（HarmonyOS 7，API 26）验收。适用[系统规格](../../../SPEC.md) §3、§5。仅访问内置清单和本地沙箱。横屏安全区宽 ≥840 vp 时列表与详情并排，否则逐页进入。无法完整显示暂停、恢复及退出控件时保持暂停，提示扩大窗口。无账号、导入或云恢复。
 
 ## 需求
 
@@ -40,6 +40,6 @@ requirements_version: 1
 
 | AC | REQ | 条件、操作与可观察结果 |
 |---|---|---|
-| PROD-LIBRARY-RESULTS-AC-001 | PROD-LIBRARY-RESULTS-REQ-001 | 两端练习谱可打完、重试、返回，完整曲两难度可区分。窄宽切换保留选择，小窗能退出。 |
+| PROD-LIBRARY-RESULTS-AC-001 | PROD-LIBRARY-RESULTS-REQ-001 | DAL-W20 上练习谱可打完、重试、返回，完整曲两难度可区分。窄宽切换保留选择，小窗能退出。 |
 | PROD-LIBRARY-RESULTS-AC-002 | PROD-LIBRARY-RESULTS-REQ-002 | 首四次异常不影响后续稳定 +20 ms 建议。取消、分散或越限不改旧值，视觉调整不改分。 |
 | PROD-LIBRARY-RESULTS-AC-003 | PROD-LIBRARY-RESULTS-REQ-003 | 首局建立最佳，低分、停止、故障、自动及回放均不覆盖。重启可读，坏档可继续，写失败仍显示本局。 |

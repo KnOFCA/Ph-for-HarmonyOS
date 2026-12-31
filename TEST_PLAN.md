@@ -19,7 +19,7 @@
 
 ## SYS-M0 与 SYS-PLAY
 
-T0 复用 T-HRK。按 [README](README.md) 执行 CMake、CTest、assembleHap、包检查与子模块检查。签名手机冷启核对 3000 ms，分别模拟错误返回值与桥接抛错，核对“时间轴校验失败”和“时间轴调用失败”。还原后重建并复测。运行 Git Bash 下的 bash tools/sdd/check.sh，参数依次为 --system SYS-RHYTHM、每个功能的 --level L3 目录、--level L4 --system SYS-RHYTHM。独立复核后以 --deliver --system SYS-RHYTHM 核对整体交付。
+T0 复用 T-HRK。按 [README](README.md) 执行 CMake、CTest、assembleHap、包检查与子模块检查。运行 [HAP 检查器](tests/check_tablet_hap.py)，检查 HAP 内 module.json 及 pack.info 的模块和包设备列表均严格等于 [tablet]。在 DAL-W20 上安装签名包后冷启核对 3000 ms，分别模拟错误返回值与桥接抛错，核对“时间轴校验失败”和“时间轴调用失败”。还原后重建并复测。运行 Git Bash 下的 bash tools/sdd/check.sh，参数依次为 --system SYS-RHYTHM、每个功能的 --level L3 目录、--level L4 --system SYS-RHYTHM。独立复核后以 --deliver --system SYS-RHYTHM 核对整体交付。
 
 | 系统用例 | 功能用例序号 | 集成检查 |
 |---|---|---|
@@ -29,5 +29,5 @@ T0 复用 T-HRK。按 [README](README.md) 执行 CMake、CTest、assembleHap、�
 
 ### 设备与素材登记
 
-- 手机需长屏 arm64 真机，型号与系统待提供。平板基准机由用户指定为 DAL-W20，HarmonyOS 7（API 26）。每次记录实际系统、刷新率、音频路由及构建版本。最低 API 12 缺机单列 BLOCKED。高刷和蓝牙另测，外放结果不外推。
+- 唯一真机为 DAL-W20，HarmonyOS 7（API 26）。每次记录实际系统、刷新率、音频路由及构建版本。API 12 只检查构建配置。不同宽高比和窄窗可用合成视口作数学回归，实际触控、生命周期和性能须在该平板测量。高刷和蓝牙另测，外放结果不外推。
 - M1 计划使用项目自行生成的已知帧号脉冲 PCM 与闪标。M2 使用自制节拍和原创练习谱，M3 完整曲目与美术待选。入包前记录作者、来源、授权范围和文件哈希，缺权属依据不得打包。M0 未引入素材。
