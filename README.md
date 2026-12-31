@@ -2,6 +2,8 @@
 
 HarmonyOS 手机端 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。当前仅验证时间轴，不启动音频或玩法会话。
 
+双端音游处于 [M0 契约与基线阶段](docs/ROADMAP.md)。[功能规格索引](SPEC.md#4-功能索引) · [T0 进展](VALIDATION.md)
+
 ## 构建
 
 在仓库根目录执行。使用 DevEco Studio 自带的 SDK 26、OHPM、Hvigor 和 JBR。兼容配置 API 12，目标 arm64-v8a。将示例路径替换为本机安装位置，也可直接用 DevEco Studio 打开 `src/` 目录。

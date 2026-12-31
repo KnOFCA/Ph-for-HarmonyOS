@@ -4,3 +4,5 @@
 
 模板：标题、状态（Proposed / Accepted / Superseded）、日期、关联需求、背景、候选方案、决策、理由、代价、验证方式、替代关系。
 技术工具选择记录见 [工具链](../TOOLCHAIN.md)，新项目按实际约束形成自己的 ADR。
+
+- [ADR-0001 离线演奏 v1 基线](ADR-0001-rhythm-v1.md)
