@@ -4,8 +4,7 @@
 
 | 层次 | 命令 / 位置 | 判定 |
 |---|---|---|
-| 模板结构与链接 | `bash tools/sdd/check.sh --fast` | 退出码 0 |
-| 完整框架检查与模板实例化演练 | `bash tools/sdd/check.sh` | 退出码 0 |
+| T-LITE | `node --test sdd.test.mjs` 和 `node sdd.mjs check framework-lite` | Lite 流程通过，子模块变化使结果过期，框架锁定值与同步基线一致，PFH 规格和证据保留 |
 | 应用构建 | 所选工程的构建说明与项目命令 | 真实日志、产物、哈希 |
 | 功能测试 | 对应功能 test-plan.md 与 tests/ | 逐条 AC 的通过条件 |
 
@@ -19,7 +18,7 @@
 
 ## SYS-M0 与 SYS-PLAY
 
-T0 复用 T-HRK。按 [README](README.md) 执行 CMake、CTest、assembleHap、包检查与子模块检查。运行 [HAP 检查器](tests/check_tablet_hap.py)，检查 HAP 内 module.json 及 pack.info 的模块和包设备列表均严格等于 [tablet]。在 DAL-W20 上安装签名包后冷启核对 3000 ms，分别模拟错误返回值与桥接抛错，核对“时间轴校验失败”和“时间轴调用失败”。还原后重建并复测。运行 Git Bash 下的 bash tools/sdd/check.sh，参数依次为 --system SYS-RHYTHM、每个功能的 --level L3 目录、--level L4 --system SYS-RHYTHM。独立复核后以 --deliver --system SYS-RHYTHM 核对整体交付。
+T0 复用 T-HRK。按 [README](README.md) 执行 CMake、CTest、assembleHap、包检查与子模块检查。运行 [HAP 检查器](tests/check_tablet_hap.py)，检查 HAP 内 module.json 及 pack.info 的模块和包设备列表均严格等于 [tablet]。在 DAL-W20 上安装签名包后冷启核对 3000 ms，分别模拟错误返回值与桥接抛错，核对“时间轴校验失败”和“时间轴调用失败”。还原后重建并复测。按 [执行协议](AGENTS.md) 记录对应任务卡的验收与回归结果，保留设备证据并独立复核后再判定整体交付。
 
 | 系统用例 | 功能用例序号 | 集成检查 |
 |---|---|---|

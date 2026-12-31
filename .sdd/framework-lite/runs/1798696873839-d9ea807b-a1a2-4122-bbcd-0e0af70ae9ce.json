@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-31T06:01:18.680Z",
+  "source": "da975a3ef96409d216368dac0e6c196466289cad8239bf01e6f4fb813b1d0de3",
+  "card": "cf3754f11038062ff1e38da4c4ced66cd1112bcb86fec07d9aef2ec99c511607",
+  "task": {
+    "goal": "同步 framework lite，清理旧治理，保留 PFH 规格、证据及独立子模块。",
+    "outOfScope": "不改变应用、HRK、签名、产品验收或发布状态。",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "校验 lite、同步基线、旧工具清理和项目文件保留",
+        "argv": [
+          "node",
+          "--test",
+          "tests/framework-lite.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "任务卡生命周期及子模块快照回归通过",
+        "argv": [
+          "node",
+          "--test",
+          "sdd.test.mjs"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "校验 lite、同步基线、旧工具清理和项目文件保留",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "任务卡生命周期及子模块快照回归通过",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

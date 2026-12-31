@@ -1,7 +1,7 @@
 [submodule "framework"]
 	path = framework
 	url = https://github.com/KnOFCA/harmony-agent-template.git
-	branch = main
+	branch = lite
 [submodule "kernel"]
 	path = kernel
 	url = https://github.com/KnOFCA/HRK.git

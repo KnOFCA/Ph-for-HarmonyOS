@@ -9,13 +9,13 @@
 | 路径 | 职责 |
 |---|---|
 | specs/product | 产品行为规格 |
-| specs/engineering | 构建、测试、部署等工程能力规格 |
-| specs/process | 通用协作、交付流程规格 |
+| .sdd | Lite 任务卡与运行记录 |
 | src | HarmonyOS 工程根目录，含 AppScope、Hvigor 配置和 entry 模块 |
 | src/entry | Stage 入口、ArkUI 页面与 C++ 桥接 |
 | framework / kernel | SDD 上游与 HRK 源码，各用独立 gitlink 锁定 |
 | tests | 根据 AC 创建的实现测试 |
-| tools | 版本化治理及验证工具 |
+| tools/harmony | HarmonyOS 构建驱动 |
+| sdd.mjs | 任务快照按 Git 索引识别子模块，纳入实际 HEAD，缺失或工作树不干净时阻断检查 |
 | evidence | 实际运行的版本、结果与哈希 |
 | build | 忽略入库的构建产物与临时验证数据 |
 

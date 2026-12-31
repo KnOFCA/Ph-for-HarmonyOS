@@ -1,0 +1,24 @@
+{
+  "goal": "同步 framework lite，清理旧治理，保留 PFH 规格、证据及独立子模块。",
+  "outOfScope": "不改变应用、HRK、签名、产品验收或发布状态。",
+  "checks": [
+    {
+      "kind": "acceptance",
+      "expect": "校验 lite、同步基线、旧工具清理和项目文件保留",
+      "argv": [
+        "node",
+        "--test",
+        "tests/framework-lite.test.mjs"
+      ]
+    },
+    {
+      "kind": "regression",
+      "expect": "任务卡生命周期及子模块快照回归通过",
+      "argv": [
+        "node",
+        "--test",
+        "sdd.test.mjs"
+      ]
+    }
+  ]
+}

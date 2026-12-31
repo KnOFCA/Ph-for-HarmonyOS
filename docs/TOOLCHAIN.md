@@ -12,7 +12,7 @@
 | 同步 | Git、OpenSSH、SSH config / 可选 ProxyJump | 源码通过版本库同步 |
 | 回传 | SCP | 产物和日志回传 |
 | 远端 Shell | Windows PowerShell、UTF-16LE Base64 EncodedCommand | 避免多层命令转义 |
-| 治理 | Node.js 内置模块、node:test、Bash、Git、grep、sed | 无 npm 依赖的检查工具 |
+| 治理 | Node.js 22+、node:test、Git | 无 npm 依赖的检查工具 |
 
 配置样例位于 `tools/harmony/templates/`，只保留构建配置；不是可直接编译的应用。用 DevEco 创建实际工程后按环境核对或合并配置，勿覆盖 IDE 生成的必要依赖。
 
