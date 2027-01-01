@@ -1,0 +1,101 @@
+{
+  "model": "DAL-W20",
+  "api": 26,
+  "method": "hdc 覆盖安装，uitest 读取 PFH 控件及操作，PFHM1 帧摘要。无线连接期间未验证断网。",
+  "initial": {
+    "sha256": "1DD7477B5A6FF8DA38E65FB60C41B8ABB621BC6E0663659E011B66173A6B07B5",
+    "saved": [
+      21,
+      -14
+    ],
+    "afterForceStop": [
+      21,
+      -14
+    ],
+    "manualMode": "手打模式无触摸，Home 后前台两次停在 3 s，继续到 5 s 后返回，最佳为空。已确认归零。"
+  },
+  "pending": "完整 T5、T6、T7 与独立复核见 task.json。",
+  "firstAuto": {
+    "sha256": "D7751589352AF2FEB96148B72934F6A1CE9E9265AA338DEDE8AA04656BA5AD46",
+    "probeMs": 3000,
+    "choices": [
+      "Tap 30",
+      "双轨 · 进阶",
+      "双轨 · 普通",
+      "Tap 30"
+    ],
+    "initialOffsets": [
+      0,
+      0
+    ],
+    "auto": {
+      "start": "20:01",
+      "pausedFrame": 126000,
+      "pausedContacts": 0,
+      "pausedAudio": 0,
+      "foregroundSeconds": [
+        2,
+        2
+      ],
+      "confirmFrame": 126000,
+      "startBase": 126000,
+      "finishFrame": 1441920,
+      "result": "结算  自动  FAST  1000000 分  最大连击 68  P 68  G 0  Miss 0  早 0  晚 0",
+      "bestBefore": "—",
+      "bestReturned": "—",
+      "bestAfterForceStop": "—"
+    }
+  },
+  "feedback": {
+    "reportedMs": [
+      -70,
+      -42
+    ],
+    "experience": "两轮校准和 Tap 30 仍感到不同步。结算与最佳显示正常。",
+    "observed": [
+      -42,
+      0
+    ],
+    "best": 982352,
+    "log": "mode=20 score=982352 p=64 g=4 miss=0 late=0"
+  },
+  "current": {
+    "sha256": "664F5D064B3034209FA6350EDA0D9C900DEA5AF648D7E3FDD414E21DB2DD6BB7",
+    "probeMs": 3000,
+    "initialOffsets": [
+      -42,
+      0
+    ],
+    "afterRestart": [
+      -42,
+      0
+    ],
+    "choices": [
+      "Tap 30",
+      "双轨 · 进阶",
+      "双轨 · 普通",
+      "Tap 30"
+    ],
+    "calibration": [
+      "播放  画面 0 ms",
+      "播放  0/20"
+    ],
+    "auto": {
+      "start": "20:14",
+      "pausedFrame": 125520,
+      "pausedContacts": 0,
+      "pausedAudio": 0,
+      "foregroundSeconds": [
+        2,
+        2
+      ],
+      "confirmFrame": 125520,
+      "startBase": 125520,
+      "finishFrame": 1442160,
+      "result": "结算  自动  FAST  1000000 分  最大连击 68  P 68  G 0  Miss 0  早 0  晚 0",
+      "bestBefore": 982352,
+      "bestReturned": 982352,
+      "bestAfterForceStop": 982352
+    }
+  }
+}

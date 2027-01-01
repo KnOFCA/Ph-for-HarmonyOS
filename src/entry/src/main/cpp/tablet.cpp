@@ -1,5 +1,6 @@
 #include "diagnostic.h"
 #include "orbit.h"
+#include "library.h"
 #include "stage.h"
 #include <EGL/egl.h>
 #include <GLES3/gl3.h>
@@ -34,6 +35,36 @@ std::unique_ptr<tap::Round> game;
 tap::Tape lastTape{};
 std::vector<tap::Result> previous;
 int mode = 0;
+library::Store store{""};
+library::Settings settings;
+std::string notice;
+uint64_t observedOutput = 0;
+bool inactive = false, recalibrate = false;
+bool calibrating = false;
+bool gapTest = false;
+int64_t nextRound = 0;
+int preview = 0;
+library::Calibration calibration;
+constexpr int64_t calibrationFrames = 12 * 48000;
+library::Record record(int level, uint64_t hash)
+{
+    return {level ? 2 : 1, level, hash, 2};
+}
+std::string bestLabel(int level)
+{
+    try
+    {
+        auto frames = hrk::TimingMap(tap::orbitTempo()).beatToTime(164) * 48000 / hrk::second;
+        auto hash = level ? tap::compileSong(tap::orbit(level == 2), frames * hrk::second / 48000).hash
+                          : tap::compile(tap::practice()).hash;
+        auto score = store.best(record(level, hash));
+        return (score ? std::to_string(*score) : "—") + "  " + store.warning;
+    }
+    catch (...)
+    {
+        return "加载失败";
+    }
+}
 int64_t nsAt(int64_t frame)
 {
     return frame * 1000000000LL / 48000;
@@ -106,6 +137,12 @@ uint64_t preferredOutput()
     }
     if (devices)
         OH_AudioRoutingManager_ReleaseDevices(routing, devices);
+    if (key)
+    {
+        if (observedOutput && observedOutput != key)
+            recalibrate = true;
+        observedOutput = key;
+    }
     return key;
 }
 bool checkOutput(bool confirm, bool force)
@@ -124,6 +161,7 @@ bool checkOutput(bool confirm, bool force)
 }
 void stop(const char *reason)
 {
+    nextRound = 0;
     touch.clear();
     originSide.clear();
     freezeFrame = false;
@@ -136,7 +174,7 @@ void stop(const char *reason)
     dirty = true;
     state = reason;
     if (game && state == "暂停")
-        game->pause(nsAt(pos));
+        game->pause(tap::correct(nsAt(pos), settings.input));
     OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1",
                  "%{public}s frame=%{public}lld audio=%{public}d contacts=%{public}d pending=%{public}d", reason,
                  (long long)pos, audio != nullptr, (int)touch.fingers.size(), (int)queue.pending.size());
@@ -152,6 +190,13 @@ OH_AudioData_Callback_Result writeData(OH_AudioRenderer *, void *, void *out, in
     int64_t frames = bytes / 4;
     auto skip = std::clamp<int64_t>(prefill - cursor, 0, frames);
     auto from = base + cursor + skip;
+    if (calibrating)
+    {
+        for (int64_t i = skip; i < frames && base + cursor + i < prefill + calibrationFrames; ++i)
+            dst[2 * i] = dst[2 * i + 1] = sample(prefill + (base + cursor + i - prefill) % 24000);
+        cursor += frames;
+        return AUDIO_DATA_CALLBACK_RESULT_VALID;
+    }
     auto n = std::min(frames - skip, prefill + (game ? songFrames : length) - from);
     if (n > 0)
         memcpy(dst + skip * 2, (game ? clicks.data() : pcm) + from * 2, n * 4);
@@ -243,17 +288,19 @@ bool draw()
     View v(width, height);
     rect(0, 0, width, height, 0.03, 0.05, 0.09);
     rect(v.x, v.y, v.w, v.h, 0.08, 0.15, 0.23);
-    auto f = displayFrame(pos, 0);
+    auto render = audio && stamp ? nsAt(base) + library::renderTime(raw, stamp, now()) : nsAt(pos);
+    auto f = calibrating ? pos : displayFrame(pos, 0);
     if (game)
     {
-        auto t = std::min(chart.end, nsAt(pos));
+        auto t = settings.display(render, chart.end);
         auto unit = v.w / 1600;
         auto box = [&](double x, double y, double w, double h, float r, float g, float b) {
             rect(v.x + (x - w / 2) * unit, v.y + (y - h / 2) * unit, w * unit, h * unit, r, g, b);
         };
         auto line = selection ? 0. : chart.y(t);
         auto beat = std::upper_bound(chart.cues.begin(), chart.cues.end(), t);
-        bool pulse = beat != chart.cues.begin() && t - *(beat - 1) < 70000000;
+        bool pulse =
+            render + settings.visual * tap::ms >= 0 && beat != chart.cues.begin() && t - *(beat - 1) < 70000000;
         if (t < 2000 * tap::ms)
         {
             for (int i = 0; i < 4; i++)
@@ -289,7 +336,9 @@ bool draw()
         }
         rect(v.x, v.y + v.h - 8, v.w * t / chart.end, 8, .4, .9, .8);
     }
-    else if (audio && raw >= prefill && f < length && f % 24000 < 3840)
+    else if (audio && stamp &&
+             (calibrating ? calibration.flash(render + preview * tap::ms)
+                          : raw >= prefill && f < length && f % 24000 < 3840))
     {
         rect(v.x + v.w * .4, v.y + v.h * .32, v.w * .2, v.h * .36, 1, 1, 1);
         if (lastFlash != f / 24000)
@@ -299,7 +348,7 @@ bool draw()
         }
     }
     if (!game)
-        rect(v.x, v.y + v.h - 12, v.w * f / length, 12, .4, .9, .8);
+        rect(v.x, v.y + v.h - 12, v.w * f / (calibrating ? calibrationFrames : length), 12, .4, .9, .8);
     for (auto &[id, trail] : touch.fingers)
     {
         int size = 12;
@@ -316,6 +365,8 @@ bool draw()
 }
 void tick()
 {
+    if (nextRound && now() >= nextRound && !inactive)
+        start(false, true);
     if (audio)
     {
         if (!checkOutput(false, false))
@@ -360,7 +411,7 @@ void tick()
                 stop("输入溢出 · 请重试");
                 return;
             }
-            if (game->advance(nsAt(pos)))
+            if (game->advance(mode == 20 ? settings.judge(nsAt(pos)) : nsAt(pos)))
             {
                 if (!checkOutput(false, true))
                 {
@@ -381,6 +432,16 @@ void tick()
                              mode, (long long)game->score(), game->p, game->g, game->miss, game->late, (long long)pos);
             }
         }
+        else if (calibrating)
+        {
+            if (calibration.errors.size() == 20 || pos >= calibrationFrames)
+            {
+                auto value = library::suggest(calibration.errors);
+                stop(calibration.preview ? "预览结束" : "请重测");
+                if (value)
+                    state = "建议 " + std::to_string(*value);
+            }
+        }
         else if (!injected && pos >= length)
         {
             injected = true;
@@ -390,16 +451,26 @@ void tick()
                 return;
             }
         }
-        if (!game && queue.advance(pos))
+        if (!game && !calibrating && queue.advance(pos))
         {
             OH_LOG_Print(LOG_APP, LOG_INFO, 0x0001, "PFHM1",
                          "end %{public}s round=%{public}d frame=%{public}lld last=%{public}lld count=%{public}d "
                          "late=%{public}d flash=%{public}d",
-                         route.c_str(), 11 - rounds, (long long)pos, (long long)queue.last, queue.count, queue.late,
-                         flashes);
+                         route.c_str(), (gapTest ? 3 : 11) - rounds, (long long)pos, (long long)queue.last, queue.count,
+                         queue.late, flashes);
             stop("完成");
             if (--rounds > 0)
-                start(false, true);
+            {
+                if (gapTest)
+                {
+                    pos = 0;
+                    queue = Window{};
+                    state = "轮间 8 秒 · 请断开耳机";
+                    nextRound = now() + 8000000000LL;
+                }
+                else
+                    start(false, true);
+            }
         }
     }
     if (surface && (dirty || audio))
@@ -408,10 +479,19 @@ void tick()
         if (!draw())
             stop("绘制失败 · 请重试");
     }
+    if (state == "结算" && mode == 20 && game && notice.empty())
+    {
+        auto &r = *game;
+        bool saved = store.finish(record(selection, chart.hash), mode,
+                                  !r.failed && r.results.size() == chart.notes.size(), r.score());
+        notice = saved ? "新最佳" : "未提高";
+        if (!store.warning.empty())
+            notice = store.warning;
+    }
 }
 void release()
 {
-    if (audio)
+    if (audio || nextRound)
         stop("暂停");
     touch.clear();
     if (surface)
@@ -426,7 +506,7 @@ void release()
 }
 void resize(XC *c, void *w)
 {
-    if (audio)
+    if (audio || nextRound)
         stop("暂停");
     touch.clear();
     dirty = true;
@@ -496,12 +576,12 @@ void input(XC *c, void *w)
     }
     auto submit = [&](int id, Point p, tap::Action action) {
         if (playing)
-            game->push({tap::correct(nsAt(pos) + delta, 0), p.x * 1600, p.y * 900, false, id, action});
+            game->push({tap::correct(nsAt(pos) + delta, settings.input), p.x * 1600, p.y * 900, false, id, action});
     };
     if (e.type == OH_NATIVEXCOMPONENT_CANCEL)
     {
         if (playing)
-            game->pause(nsAt(pos) + delta);
+            game->pause(tap::correct(nsAt(pos) + delta, settings.input));
         cancelAll();
         return;
     }
@@ -569,6 +649,12 @@ void input(XC *c, void *w)
         }
         return;
     }
+    if (calibrating)
+    {
+        if (stamp && raw >= prefill)
+            calibration.tap(nsAt(pos) + delta);
+        return;
+    }
     if (stamp && raw >= prefill)
         queue.push(eventFrame(pos, stamp, e.timeStamp, 0));
     OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1", "contacts=%{public}d delayMs=%{public}d", (int)touch.fingers.size(),
@@ -628,16 +714,60 @@ void inject(int cmd)
 napi_value command(napi_env env, napi_callback_info info)
 {
     std::lock_guard guard(lock);
-    napi_value arg, result;
-    size_t n = 1;
+    napi_value args[3], result;
+    size_t n = 3;
     int32_t cmd = 0;
-    napi_get_cb_info(env, info, &n, &arg, nullptr, nullptr);
+    napi_get_cb_info(env, info, &n, args, nullptr, nullptr);
     if (n)
-        napi_get_value_int32(env, arg, &cmd);
-    if (cmd >= 20 && cmd <= 42 && cmd % 10 <= 2 && !audio && state != "暂停")
+        napi_get_value_int32(env, args[0], &cmd);
+    auto reply = [&](const std::string &value) {
+        napi_create_string_utf8(env, value.c_str(), NAPI_AUTO_LENGTH, &result);
+        return result;
+    };
+    if (cmd == 19)
+        inactive = false;
+    if (inactive && (cmd == 1 || cmd == 2 || cmd == 4 || cmd == 15 || cmd >= 20))
+        cmd = 0;
+    if (cmd == 13 && n == 2 && !audio && !game && !nextRound && !calibrating)
+    {
+        char dir[256]{};
+        napi_get_value_string_utf8(env, args[1], dir, sizeof dir, nullptr);
+        std::string path(dir);
+        if (path == "/data/storage/el2/base/haps/entry/files" || path == "/data/storage/el2/base/files")
+            store = library::Store(path);
+        settings = store.settings();
+        preferredOutput();
+        return reply(std::to_string(settings.input) + "|" + std::to_string(settings.visual) + "|" + store.warning);
+    }
+    if (cmd >= 16 && cmd <= 18 && !audio)
+        return reply(bestLabel(cmd - 16));
+    if ((cmd == 14 || cmd == 15 || cmd == 51) && n == 3 && !audio && !game && state == "就绪")
+    {
+        double a = 0, b = 0;
+        if (napi_get_value_double(env, args[1], &a) || napi_get_value_double(env, args[2], &b) || std::abs(a) > 150 ||
+            std::abs(b) > 150 || std::round(a) != a || std::round(b) != b)
+            return reply("偏移无效");
+        if (cmd == 14)
+        {
+            library::Settings next{int(a), int(b)};
+            if (!store.save(next))
+                return reply("未保存");
+            settings = next;
+            recalibrate = false;
+            return reply("已保存 " + store.warning);
+        }
+        preview = int(b);
+        calibrating = true;
+        calibration = {};
+        calibration.preview = cmd == 51;
+        fast = true;
+        start(false);
+    }
+    if (cmd >= 20 && cmd <= 42 && cmd % 10 <= 2 && !audio && !nextRound && !calibrating && state != "暂停")
     {
         try
         {
+            notice.clear();
             prepare(cmd / 10 - 2);
             cmd = 20 + cmd % 10;
             auto next = std::make_unique<tap::Round>(chart);
@@ -659,21 +789,23 @@ napi_value command(napi_env env, napi_callback_info info)
             state = std::string("加载失败 ") + e.what();
         }
     }
-    else if (!game && (cmd == 1 || cmd == 2))
+    else if (!game && !audio && !nextRound && !calibrating && state != "暂停" && (cmd == 1 || cmd == 2 || cmd == 50))
     {
-        fast = cmd == 1;
-        rounds = 10;
+        gapTest = cmd == 50;
+        fast = cmd != 2;
+        rounds = gapTest ? 2 : 10;
         start(false);
     }
     else if (cmd == 11 || cmd == 12)
     {
+        inactive = true;
         OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1", "%{public}s", cmd == 11 ? "inactive" : "hidden");
-        if (audio)
+        if (audio || nextRound)
             stop("暂停");
     }
     else if (cmd >= 6 && cmd <= 10 && audio && !game)
         inject(cmd);
-    else if (cmd == 3 && audio)
+    else if (cmd == 3 && (audio || nextRound))
         stop("暂停");
     else if (cmd == 4 && state == "暂停")
     {
@@ -684,6 +816,8 @@ napi_value command(napi_env env, napi_callback_info info)
     {
         stop("就绪");
         game.reset();
+        calibrating = false;
+        calibration = {};
         mode = 0;
         pos = 0;
         route.clear();
@@ -692,6 +826,16 @@ napi_value command(napi_env env, napi_callback_info info)
     }
     else if (cmd == 0)
         tick();
+    if (!audio && now() >= nextRouteCheck)
+    {
+        preferredOutput();
+        nextRouteCheck = now() + 500000000;
+    }
+    if (calibrating && calibration.preview)
+        return reply(state + "  画面 " + std::to_string(preview) + " ms" + (recalibrate ? " · 输出变化，请重校" : ""));
+    if (calibrating)
+        return reply(state + "  " + std::to_string(calibration.errors.size()) + "/20" +
+                     (recalibrate ? " · 输出变化，请重校" : ""));
     auto text = state + "  " + route + "  " + std::to_string(displayFrame(pos, 0) / 48) + " ms   触点 " +
                 std::to_string(touch.fingers.size()) + "   取消 " + std::to_string(touch.cancelled) + "   迟到 " +
                 std::to_string(queue.late) + "   闪标 " + std::to_string(flashes);
@@ -703,7 +847,7 @@ napi_value command(napi_env env, napi_callback_info info)
         {
             text += "  " + std::to_string(r.score()) + " 分  最大连击 " + std::to_string(r.best) + "  P " +
                     std::to_string(r.p) + "  G " + std::to_string(r.g) + "  Miss " + std::to_string(r.miss) + "  早 " +
-                    r.timingText();
+                    r.timingText() + "  " + notice;
             if (mode == 22)
                 text += "  逐音一致";
         }
@@ -720,8 +864,7 @@ napi_value command(napi_env env, napi_callback_info info)
             }
         }
     }
-    napi_create_string_utf8(env, text.c_str(), NAPI_AUTO_LENGTH, &result);
-    return result;
+    return reply(text + (recalibrate ? " · 输出变化，请重校" : ""));
 }
 } // namespace
 void RegisterTablet(napi_env env, napi_value exports)

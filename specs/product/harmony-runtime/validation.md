@@ -66,3 +66,5 @@ DAL-W20，HarmonyOS 7.0.0.130，API 26，60 Hz，SPEAKER，横屏 3036 × 1952�
 [独立复核](../../../.sdd/m2-tap/review.json)通过。DAL-W20 FAST 手打与回放均自然结束。修复版的[自动和回放记录](../../../.sdd/m2-tap/device-fixed.json)分别在曲尾后 40 和 50 ms 收束。上表各十轮仅覆盖 M1 诊断。玩家报告声音先于画面，未进行 T8 音画测量。
 
 [M3 独立复核](../../../.sdd/m3-song/review.json)通过。DAL-W20 FAST 两档自动和回放各一次结算，播放帧在曲尾后 40–45 ms 收束。用户确认暂停、重试、返回正常。完整 T6、T8 仍待后续验证。
+
+M4 进行中。见[任务卡](../../../.sdd/m4-library/task.json)、[设备记录](../../../.sdd/m4-library/device.json)和[复测步骤](../../../docs/M4-library.md)。主机断言与设备子集分开记录，尚未独立复核或签署验收。

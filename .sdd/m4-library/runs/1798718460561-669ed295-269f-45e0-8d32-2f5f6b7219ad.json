@@ -1,0 +1,229 @@
+{
+  "time": "2026-12-31T12:01:12.381Z",
+  "source": "8d5098fe7cfaf9f1e69847db0b9f1ca8308a3fd6f89e701cf032b55f5398cff7",
+  "card": "1e705a4d01d1ebd0888d7bce0038f4f9ad12b999140cb53d8fa548dbc180bffc",
+  "task": {
+    "goal": "M4 离线曲库与结算、双偏移校准、生命周期恢复、设置及版本化最佳成绩",
+    "outOfScope": "M5 性能与长稳、外部谱、迁移、联网、产品签署和发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/host-src"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "构建断言",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/host-src",
+          "--config",
+          "Release"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T7 首四异常、±150、越界、MAD 30/31 与取整，520→500，绘制限幅、曲尾余量与暂停回放",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m4_offset"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T7 冷读、损坏保留、写失败、四键隔离、完整真人升分与无效局拒绝",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m4_store"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "HRK M1–M3 全部主机回归",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/host-src",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "^(timeline|m[123]_)"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "规格追溯",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "当前源码生成调试包",
+        "argv": [
+          "python",
+          "tools/harmony/harmony_build.py",
+          "--project",
+          "src",
+          "--deveco",
+          "D:/ophm/DevEco Studio",
+          "--skip-install",
+          "--no-repair-links",
+          "--module",
+          "entry@default",
+          "--task",
+          "assembleHap"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "本版 tablet HAP 与 arm64 库",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T5 DAL-W20 断网冷启、839/840、缩窗退出、坏曲返回、两档和练习结算重试",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T7 DAL-W20 20 拍、取消确认、视觉不改分、换路提示、重启设置",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T7 DAL-W20 真人最佳升降分、停止故障自动回放、冷启、坏档和写失败仍结算",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "T6 DAL-W20 后台失焦换路含轮间断开、画面重建共20轮，冻结清指手动恢复无重叠或旧帧",
+        "argv": []
+      },
+      {
+        "kind": "acceptance",
+        "expect": "独立复核 M4 代码、主机与同包真机证据",
+        "argv": []
+      }
+    ]
+  },
+  "changed": false,
+  "state": "BLOCKED",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "构建断言",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T7 首四异常、±150、越界、MAD 30/31 与取整，520→500，绘制限幅、曲尾余量与暂停回放",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T7 冷读、损坏保留、写失败、四键隔离、完整真人升分与无效局拒绝",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "HRK M1–M3 全部主机回归",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "规格追溯",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "当前源码生成调试包",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "本版 tablet HAP 与 arm64 库",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T5 DAL-W20 断网冷启、839/840、缩窗退出、坏曲返回、两档和练习结算重试",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T7 DAL-W20 20 拍、取消确认、视觉不改分、换路提示、重启设置",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T7 DAL-W20 真人最佳升降分、停止故障自动回放、冷启、坏档和写失败仍结算",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "T6 DAL-W20 后台失焦换路含轮间断开、画面重建共20轮，冻结清指手动恢复无重叠或旧帧",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    },
+    {
+      "kind": "acceptance",
+      "expect": "独立复核 M4 代码、主机与同包真机证据",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    }
+  ]
+}

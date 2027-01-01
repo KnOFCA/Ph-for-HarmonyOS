@@ -37,3 +37,5 @@ M1 真人复测发现运行时 TASK-003 的 FAST 真实换路漏停，P0，详�
 
 [M2 独立复核](.sdd/m2-tap/review.json)通过，30 秒单谱已归档。M4 保留视觉和输入偏移调整。见[任务卡](.sdd/m2-tap/task.json)和[试玩步骤](docs/M2-tap.md)。
 M3 [m3-song](.sdd/m3-song/task.json) 已通过[独立复核](.sdd/m3-song/review.json)并归档。覆盖演奏规则 AC-001–004 与曲库 AC-001 的难度子集。[两档试玩](.sdd/m3-song/hand.json)通过，谱面打磨和点击反馈暂缓。
+
+M4 [m4-library](.sdd/m4-library/task.json) 已启动，覆盖曲库 001–003 与运行时 001、003。见[复测步骤](docs/M4-library.md)，待完整 T5–T7 真机证据和独立复核。
