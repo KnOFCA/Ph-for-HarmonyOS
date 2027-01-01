@@ -1,3 +1,4 @@
+#include "host_round.h"
 #include "orbit.h"
 #include <iostream>
 using namespace pfh::tap;
@@ -126,7 +127,7 @@ void judgeTest()
     const int64_t t = 2000 * ms;
     auto run = [&](Kind kind, std::vector<Down> events) {
         c.notes = {{1, t, 480, 1, kind, kind == Hold ? t + 500 * ms : 0}};
-        Round r(c);
+        HostRound r(c);
         for (auto e : events)
             CHECK(r.push(e));
         CHECK(r.advance(endNs + slack) && r.results.size() == 1);
@@ -158,7 +159,7 @@ void judgeTest()
     for (int d : {-1, 0, 1})
     {
         c.notes = {{1, t, 480, 1, Flick}, {2, t + 50 * ms, 525, 1, Flick}};
-        Round r(c);
+        HostRound r(c);
         r.push({t - ms, 435, y});
         r.push({t, 480, y, false, 0, Move});
         r.push({t + 50 * ms + d, 480, y, false, 0, Move});
@@ -173,7 +174,7 @@ void movingTest()
     s.lines[1] = {{0, 1200, 450, 0}, {4, 800, 450, 0}, {5, 500, 450, -1}};
     s.notes = {{9, 4, 0, 1, Tap}, {1, 4, 0, 2, Tap}};
     auto c = compileSong(s, 78000 * ms);
-    Round crossing(c);
+    HostRound crossing(c);
     CHECK(crossing.push({2000 * ms, 800, 450}));
     CHECK(crossing.advance(c.end + slack) && crossing.p == 1 && crossing.results[0].id == 1);
     s.notes = {{1, 4, 100, 1, Hold, 5}};
@@ -181,17 +182,17 @@ void movingTest()
     auto pos = c.target(c.notes[0], 2500 * ms);
     CHECK(std::abs(pos.x - 1100 - 100 * std::cos(1.)) < 1e-6);
     CHECK(std::abs(pos.y - 450 - 100 * std::sin(1.)) < 1e-6);
-    Round still(c);
+    HostRound still(c);
     CHECK(still.push({2000 * ms, 900, 450}));
     CHECK(still.advance(c.end + slack) && still.miss == 1);
-    Round moving(c);
+    HostRound moving(c);
     moving.autoplay();
     CHECK(moving.advance(c.end + slack) && moving.p == 1);
     s.notes = {{1, 4, 0, 1, Flick}, {2, 4.04, 0, 1, Flick}};
     c = compileSong(s, 78000 * ms);
     for (bool lift : {true, false})
     {
-        Round r(c);
+        HostRound r(c);
         CHECK(r.push({1990 * ms, 750, 450}));
         CHECK(r.push({2000 * ms, 800, 450, false, 0, Move}));
         if (lift)
@@ -221,45 +222,47 @@ void replayTest()
             CHECK(p.x > 80 && p.x < 1520 && p.y > 100 && p.y < 800);
         }
         CHECK(kinds.size() == 4);
-        Round r(*chart);
+        HostRound r(*chart);
         r.autoplay();
         CHECK(!r.advance(chart->end + slack - 1));
         CHECK(r.advance(chart->end + slack));
         std::cout << r.p << "/" << chart->notes.size() << std::endl;
         CHECK(r.score() == 1000000 && !r.advance(chart->end + slack));
-        Round other(chart == &c ? hard : c);
-        CHECK(!other.load(r.tape));
-        for (int i = 0; i < 4; ++i)
+        HostRound other(chart == &c ? hard : c);
+        CHECK(!other.load(r.tape()));
+        for (int i = 0; i < 5; ++i)
         {
-            auto wrong = r.tape;
-            ++wrong.key[i];
-            Round bad(*chart);
+            auto wrong = r.tape();
+            corrupt(wrong, i);
+            HostRound bad(*chart);
             CHECK(!bad.load(wrong));
         }
-        auto tape = r.tape;
+        std::vector<Down> events;
+        for (auto e : r.tape().events)
+            events.push_back(decode(e));
         auto h = *std::find_if(chart->notes.begin(), chart->notes.end(), [](Note n) { return n.kind == Hold; });
-        tape.events.push_back({h.t + ms, 0, 0, true});
+        events.push_back({h.t + ms, 0, 0, true});
         // Delay the whole first gesture, then apply the input offset once during recording.
-        for (auto &e : tape.events)
+        for (auto &e : events)
         {
             const auto raw = e.t + 20 * ms + (e.finger == 1 ? 20 * ms : 0);
-            e.t = correct(raw, 20);
+            e.t = raw;
         }
-        std::stable_sort(tape.events.begin(), tape.events.end(), [](auto a, auto b) { return a.t < b.t; });
-        Round baseline(*chart);
-        for (auto e : tape.events)
+        std::stable_sort(events.begin(), events.end(), [](auto a, auto b) { return a.t < b.t; });
+        HostRound baseline(*chart, {20, 0});
+        for (auto e : events)
         {
             CHECK(baseline.push(e));
             CHECK(!baseline.advance(e.t));
         }
-        CHECK(baseline.advance(chart->end + slack) && baseline.miss == 1);
+        CHECK(baseline.advance(chart->end + slack + 20 * ms) && baseline.miss == 1);
         CHECK(baseline.lateHits == 1 && baseline.late == 0);
         auto first = std::find_if(baseline.results.begin(), baseline.results.end(), [](auto r) { return r.id == 1; });
         CHECK(first != baseline.results.end() && first->error == 20 * ms);
         for (int hz : {30, 60, 120})
         {
-            Round copy(*chart);
-            CHECK(copy.load(baseline.tape));
+            HostRound copy(*chart);
+            CHECK(copy.load(baseline.tape()));
             for (int64_t t = 0; t < chart->end; t += 1000000000 / hz)
                 if (std::rand() % 3)
                     copy.advance(t);

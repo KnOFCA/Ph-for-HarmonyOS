@@ -1,0 +1,168 @@
+{
+  "model": "DAL-W20",
+  "api": 26,
+  "hap": "19e052bb313a5f9b47de2eb57ae8c46406e585ca276b05c0ca9f5b12e69b2649",
+  "tap": {
+    "time": "14:58:20.568",
+    "finish": "finish mode=20 score=991176 p=66 g=2 miss=0 late=0 frame=1441920",
+    "released": true,
+    "overlappingReleases": 6,
+    "twoHands": true,
+    "observation": "刚才那局是我本人双手完成，同押正常",
+    "scope": "本人确认的 14:58 手打，采集覆盖末段及完整结算。"
+  },
+  "hold": {
+    "time": "15:01:51.110",
+    "finish": "finish mode=20 score=982222 p=87 g=2 miss=1 late=0 frame=3746160",
+    "released": true,
+    "overlappingReleases": 10,
+    "screen": "结算  手打  FAST  982222 分  最大连击 48  P 87  G 2  Miss 1  早 38  晚 31  新最佳",
+    "observation": "已打完，移动长按正常，四种形状可辨",
+    "tracking": true,
+    "shapes": true,
+    "scope": "双轨普通。按本人观察验证跟随与形状。结算无单个音符类型明细。"
+  },
+  "route": {
+    "mode": "FAST",
+    "observation": "自动暂停，点继续才外放，无重音或跳音",
+    "confirmed": true,
+    "events": [
+      "15:02:49.549 准备 frame=0 audio=0 contacts=0 pending=0",
+      "15:02:49.551 output bind type=7 notified=0",
+      "15:02:50.201 mode FAST",
+      "15:02:50.201 start base=0",
+      "15:02:50.350 progress",
+      "15:02:53.381 end FAST round=1 frame=146160 last=144000 count=2 late=0 flash=6",
+      "15:02:53.421 完成 frame=146160 audio=0 contacts=0 pending=0",
+      "15:02:53.421 准备 frame=146160 audio=0 contacts=0 pending=0",
+      "15:02:53.450 mode FAST",
+      "15:02:53.450 start base=0",
+      "15:02:53.599 progress",
+      "15:02:54.055 output stop type=2 notified=0",
+      "15:02:54.090 暂停 frame=2880 audio=0 contacts=0 pending=0",
+      "15:02:59.894 resume frame=2880",
+      "15:02:59.894 准备 frame=2880 audio=0 contacts=0 pending=0",
+      "15:02:59.895 output bind type=2 notified=1",
+      "15:03:00.002 mode FAST",
+      "15:03:00.002 start base=2880",
+      "15:03:00.133 progress",
+      "15:03:03.107 end FAST round=2 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    "outputSamples": [
+      "15:02:54.413 Highest priority output device: NEARLINK",
+      "15:02:55.102 Highest priority output device: SPEAKER"
+    ]
+  },
+  "normalRoute": {
+    "mode": "NORMAL",
+    "observation": "普通模式自动暂停，点继续才外放，无重音或跳音",
+    "confirmed": true,
+    "events": [
+      "15:03:31.204 准备 frame=0 audio=0 contacts=0 pending=0",
+      "15:03:31.205 output bind type=7 notified=1",
+      "15:03:31.904 mode NORMAL",
+      "15:03:31.904 start base=0",
+      "15:03:32.072 progress",
+      "15:03:35.105 end NORMAL round=1 frame=146640 last=144000 count=2 late=0 flash=6",
+      "15:03:35.375 完成 frame=146640 audio=0 contacts=0 pending=0",
+      "15:03:35.375 准备 frame=146640 audio=0 contacts=0 pending=0",
+      "15:03:35.399 mode NORMAL",
+      "15:03:35.399 start base=0",
+      "15:03:35.586 progress",
+      "15:03:37.610 output stop type=2 notified=0",
+      "15:03:38.255 暂停 frame=78480 audio=0 contacts=0 pending=0",
+      "15:03:40.257 resume frame=78480",
+      "15:03:40.257 准备 frame=78480 audio=0 contacts=0 pending=0",
+      "15:03:40.258 output bind type=2 notified=1",
+      "15:03:40.268 mode NORMAL",
+      "15:03:40.268 start base=78480",
+      "15:03:40.529 progress",
+      "15:03:41.920 end NORMAL round=2 frame=146400 last=144000 count=2 late=0 flash=6"
+    ],
+    "outputSamples": [
+      "15:03:37.797 Highest priority output device: NEARLINK",
+      "15:03:38.520 Highest priority output device: SPEAKER"
+    ]
+  },
+  "preview": {
+    "observation": "主观上音画同步，末段没有明显漂移",
+    "output": "SPEAKER",
+    "visualMs": 0,
+    "events": [
+      "15:04:34.698 准备 frame=0 audio=0 contacts=0 pending=0",
+      "15:04:34.698 output bind type=2 notified=0",
+      "15:04:34.713 mode FAST",
+      "15:04:34.713 start base=0",
+      "15:04:34.844 progress",
+      "15:04:46.868 预览结束 frame=576000 audio=0 contacts=0 pending=0"
+    ],
+    "measurement": null,
+    "scope": "用户目前无外拍设备。预览时长与本人观察不代表首尾延迟及漂移达标。"
+  },
+  "four": {
+    "events": [
+      "15:07:19.336 contacts=1 delayMs=8",
+      "15:07:19.337 contacts=2 delayMs=9",
+      "15:07:19.346 contacts=3 delayMs=1",
+      "15:07:19.347 contacts=4 delayMs=2",
+      "15:07:20.386 up remaining=3",
+      "15:07:20.396 up remaining=2",
+      "15:07:20.410 up remaining=1",
+      "15:07:20.418 up remaining=0"
+    ],
+    "clear": true,
+    "observation": "静止能保持到松手",
+    "rapidExamples": [
+      "15:05:34.103 contacts=1 delayMs=5",
+      "15:05:34.105 contacts=2 delayMs=6",
+      "15:05:34.111 contacts=3 delayMs=4",
+      "15:05:34.112 contacts=4 delayMs=5",
+      "15:05:34.159 cancel before=4 after=0",
+      "15:05:34.159 cancel before=0 after=0",
+      "15:05:34.160 cancel before=0 after=0",
+      "15:05:34.160 cancel before=0 after=0",
+      "15:05:49.346 contacts=1 delayMs=7",
+      "15:05:49.347 contacts=2 delayMs=8",
+      "15:05:49.357 contacts=3 delayMs=2",
+      "15:05:49.367 contacts=4 delayMs=4",
+      "15:05:49.447 cancel before=4 after=0",
+      "15:05:49.448 cancel before=0 after=0",
+      "15:05:49.449 cancel before=0 after=0",
+      "15:05:49.449 cancel before=0 after=0"
+    ],
+    "cancelCount": 19,
+    "scope": "15:05:10–15:05:51，分批落指与四指快速同时落下分别报告，后者有 Cancel。",
+    "staggeredEvents": [
+      "15:05:31.271 contacts=1 delayMs=4",
+      "15:05:31.293 contacts=2 delayMs=3",
+      "15:05:31.300 contacts=3 delayMs=2",
+      "15:05:31.943 contacts=4 delayMs=2",
+      "15:05:33.140 up remaining=3",
+      "15:05:33.142 up remaining=2",
+      "15:05:33.150 up remaining=1",
+      "15:05:33.157 up remaining=0"
+    ],
+    "staggeredNote": "日志观察。分批落指后保持四个触点 1197 ms，四次抬起后计数依次降到 0。",
+    "initialObservation": "看到四个触点，但移动较短时间后消失，其余较多或较少的触点正常"
+  },
+  "fourMotion": {
+    "observation": "四指移动时触发系统手势，暂时保留该问题，推进到下一步",
+    "scope": "M1 FAST 第一轮。四指持续滑动未通过，按用户决定暂留。仅核验收到系统取消后清零，不代表持续滑动通过。",
+    "system": [
+      "15:09:20.668 com.ohos.sceneboard/HOME [ModeSwitch]FourFingerTouchFSM --> four finger swipe hold.",
+      "15:09:20.700 com.ohos.sceneboard/HOME [ModeSwitch]FourFingerTouchFSM --> four finger swipe begin."
+    ],
+    "events": [
+      "15:09:19.941 contacts=1 delayMs=4",
+      "15:09:19.942 contacts=2 delayMs=4",
+      "15:09:19.957 contacts=3 delayMs=2",
+      "15:09:19.957 contacts=4 delayMs=3",
+      "15:09:20.671 cancel before=4 after=0",
+      "15:09:20.671 cancel before=0 after=0",
+      "15:09:20.672 cancel before=0 after=0",
+      "15:09:20.672 cancel before=0 after=0",
+      "15:09:20.833 inactive",
+      "15:09:20.858 暂停 frame=72000 audio=0 contacts=0 pending=0"
+    ]
+  }
+}

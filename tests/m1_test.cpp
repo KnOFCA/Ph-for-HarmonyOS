@@ -51,7 +51,8 @@ int main(int argc, char **argv)
     View safe(1970, 1120, 20, 10, 30, 30);
     CHECK(safe.x == 20 && safe.y == 10 && safe.w == 1920 && safe.h == 1080);
     CHECK(View(3036, 1523).map(1518, 761.5).x == 0.5);
-    for (View v : {View(2400, 1080), View(1920, 1080), View(2048, 1536), View(1970, 1120, 20, 10, 30, 30), View(3036, 1400)})
+    for (View v :
+         {View(2400, 1080), View(1920, 1080), View(2048, 1536), View(1970, 1120, 20, 10, 30, 30), View(3036, 1400)})
     {
         for (double u : {0., .5, 1.})
             for (double t : {0., .5, 1.})
@@ -76,7 +77,7 @@ int main(int argc, char **argv)
     Window q;
     for (int i = 0; i < 256; i++)
         CHECK(q.push(i));
-    CHECK(!q.push(256) && q.overflow && q.pending.empty());
+    CHECK(!q.push(256) && q.overflow && q.pending() == 0);
     q = Window{};
     CHECK(q.push(0));
 }

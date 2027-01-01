@@ -1,0 +1,702 @@
+{
+  "time": "2027-01-01T07:11:32.153Z",
+  "source": "c8234e382662463cee6573c10238ce036e82fb6cc27eeec80304dcabc764ee57",
+  "card": "225b4a2dd3fe6bb3edd602ad3efa12d4abbb005df2f70d4fa745991ebad7c181",
+  "task": {
+    "goal": "以锁定 HRK 为唯一演奏运行内核，按 P1–P6 复用校准、时钟、规则接口、重排、回放及会话，保持玩法与验收。复查重复逻辑，修复暂停丢失已接收输入，真机验证。 分项采集 DAL-W20 人工操作、设备日志和外部音画证据并复核。",
+    "outOfScope": "修改子模块、存档格式或玩法，推送发布、代替独立验收。按本次授权使用已有调试签名覆盖安装 DAL-W20 并回归。",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "配置主机 HRK 工程",
+        "argv": [
+          "cmake",
+          "-S",
+          "src\\entry\\src\\main\\cpp",
+          "-B",
+          "build/hrk-runtime"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "编译运行时与主机用例",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/hrk-runtime",
+          "--config",
+          "Release",
+          "--parallel",
+          "4"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "20次采样、预热、正负舍入、离散和偏移边界保持一致",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m4_offset"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "预填、失效采样与预览隔离",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m4_sync"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "四类判定、时间及空间边界和连击分数不变",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m[23]_judge"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "HRK 自动演奏和回放逐音一致，错误版本、溢出及迟到按原约束处理",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m[23]_replay"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "原始设备输入仅校正一次，暂停重锚、显示偏移、曲尾、停滞及超时由 HRK 处理",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "runtime"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "诊断末窗、触摸与输出切换回归",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure",
+          "-R",
+          "m1_"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "主机全量含时间轴、自检、存储与重试",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DevEco 原生 arm64 编译链接 entry，不签名",
+        "argv": [
+          "D:/ophm/DevEco Studio/sdk/default/openharmony/native/build-tools/cmake/bin/cmake.exe",
+          "--build",
+          "src/entry/.cxx/default/default/debug/arm64-v8a",
+          "--target",
+          "entry"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "系统契约追溯、双子模块锁定和框架基线保持不变",
+        "argv": [
+          "node",
+          "--test",
+          "tests/m0-contracts.test.mjs",
+          "tests/framework-lite.test.mjs"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "暂停前未提交的 Tap、同押、长按及释放在各偏移下恰好处理一次，恢复与逐音回放一致",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "-R",
+          "^runtime$",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "设备时间锚更新后立即暂停，HRK 按更新后的时间保存末次触摸且回放一致",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-runtime",
+          "-C",
+          "Release",
+          "-R",
+          "^runtime$",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "最终调试包只声明 tablet，含原生 arm64 与 ArkTS 入口",
+        "argv": [
+          "python",
+          "tests/check_tablet_hap.py",
+          "src/entry/build/default/outputs/default/entry-default-signed.hap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "DAL-W20 手打命中后立即暂停，2 条输入均交付，恢复不跳帧、成绩及逐音回放一致",
+        "argv": [
+          "node",
+          "tests/hrk-device.mjs",
+          "live"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "FAST 和 NORMAL 各十轮曲尾收齐，换路冻结、确认后恢复，校准预览和采样隔离",
+        "argv": [
+          "node",
+          "tests/hrk-device.mjs",
+          "audio"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "Tap 30、双轨普通和进阶在真机自动与回放均全 Perfect，回放逐音一致且不写成绩",
+        "argv": [
+          "node",
+          "tests/hrk-device.mjs",
+          "songs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "从重构前提交 2304475 只读提取原版玩法到隔离构建目录",
+        "argv": [
+          "cmake",
+          "-S",
+          ".sdd/hrk-runtime/compatibility",
+          "-B",
+          "build/hrk-baseline"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "编译旧版与 HRK 对照程序",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/hrk-baseline",
+          "--config",
+          "Release",
+          "--target",
+          "compare",
+          "--parallel",
+          "4"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "固定种子跨 5 档偏移，120 局 8160 条判定、连击、成绩和重放均与重构前一致",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/hrk-baseline",
+          "-C",
+          "Release",
+          "-R",
+          "^old_vs_hrk$",
+          "-V",
+          "--no-tests=error"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 设备停滞注入后停止并可重试",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "stall",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 输入溢出清空并停止，重试恢复",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "overflow",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 水位迟到只增加拒绝数",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "late",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 双触点交叉后无残留",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "cross",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 越界取消与全局取消清空触点",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "cancel",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 画面重建暂停并按相同音频帧恢复",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "surface",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 模拟换路暂停并按相同音频帧恢复",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "route",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 应用转后台后暂停并按相同音频帧恢复",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "background",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "DAL-W20 应用失焦后暂停并按相同音频帧恢复",
+        "argv": [
+          "node",
+          "tests/m1-probe.mjs",
+          "focus",
+          ".sdd/hrk-runtime/probes.json"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "SYS-HRK 冷启动显示 3000 ms，2999 与桥接抛错分别提示校验失败及调用失败，恢复原包后成绩、偏移和自检保持",
+        "argv": [
+          "node",
+          "tests/hrk-device.mjs",
+          "cold"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "Tap 30 本人双手同押，双触点同时在场、释放归零和 68 个判定与得分相符",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "tap"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "双轨移动长按与四类形状由本人核对，真机正常收尾、判定完整、得分相符",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "hold"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "FAST 真耳机断开，实际切至外放，清空触点、确认后从暂停帧恢复",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "route"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "NORMAL 真耳机断开，实际切至外放，清空触点、确认后从暂停帧恢复",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "normalRoute"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "扬声器外放 12 秒预览完整结束，单列用户主观音画观察，不替代外部同步测量",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "preview"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "真人四指同时按下，触点计数达到 4 且全部释放归零",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "four"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "M1 四指轻移触发系统手势后，仅首次 Cancel 清除四个有效触点，重复取消不产生残留，转入暂停时音频、触点、待提交输入均为零。持续滑动中断单列已知问题。",
+        "argv": [
+          "node",
+          "tests/hrk-manual.mjs",
+          "fourMotion"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "PROD-HARMONY-RUNTIME-AC-004 外部同步测量。需同步录音录像首尾各十个闪标，算亮屏减出声时间，两组中位数绝对值均 ≤30 ms，组间差绝对值 ≤10 ms。用户确认暂无外拍设备，保留待验证。",
+        "argv": []
+      }
+    ]
+  },
+  "changed": false,
+  "state": "BLOCKED",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "配置主机 HRK 工程",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "编译运行时与主机用例",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "20次采样、预热、正负舍入、离散和偏移边界保持一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "预填、失效采样与预览隔离",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "四类判定、时间及空间边界和连击分数不变",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "HRK 自动演奏和回放逐音一致，错误版本、溢出及迟到按原约束处理",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "原始设备输入仅校正一次，暂停重锚、显示偏移、曲尾、停滞及超时由 HRK 处理",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "诊断末窗、触摸与输出切换回归",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "主机全量含时间轴、自检、存储与重试",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DevEco 原生 arm64 编译链接 entry，不签名",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "系统契约追溯、双子模块锁定和框架基线保持不变",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "暂停前未提交的 Tap、同押、长按及释放在各偏移下恰好处理一次，恢复与逐音回放一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "设备时间锚更新后立即暂停，HRK 按更新后的时间保存末次触摸且回放一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "最终调试包只声明 tablet，含原生 arm64 与 ArkTS 入口",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "DAL-W20 手打命中后立即暂停，2 条输入均交付，恢复不跳帧、成绩及逐音回放一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "FAST 和 NORMAL 各十轮曲尾收齐，换路冻结、确认后恢复，校准预览和采样隔离",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "Tap 30、双轨普通和进阶在真机自动与回放均全 Perfect，回放逐音一致且不写成绩",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "从重构前提交 2304475 只读提取原版玩法到隔离构建目录",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "编译旧版与 HRK 对照程序",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "固定种子跨 5 档偏移，120 局 8160 条判定、连击、成绩和重放均与重构前一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 设备停滞注入后停止并可重试",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 输入溢出清空并停止，重试恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 水位迟到只增加拒绝数",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 双触点交叉后无残留",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 越界取消与全局取消清空触点",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 画面重建暂停并按相同音频帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 模拟换路暂停并按相同音频帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 应用转后台后暂停并按相同音频帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "DAL-W20 应用失焦后暂停并按相同音频帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "SYS-HRK 冷启动显示 3000 ms，2999 与桥接抛错分别提示校验失败及调用失败，恢复原包后成绩、偏移和自检保持",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "Tap 30 本人双手同押，双触点同时在场、释放归零和 68 个判定与得分相符",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "双轨移动长按与四类形状由本人核对，真机正常收尾、判定完整、得分相符",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "FAST 真耳机断开，实际切至外放，清空触点、确认后从暂停帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "NORMAL 真耳机断开，实际切至外放，清空触点、确认后从暂停帧恢复",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "扬声器外放 12 秒预览完整结束，单列用户主观音画观察，不替代外部同步测量",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "真人四指同时按下，触点计数达到 4 且全部释放归零",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "M1 四指轻移触发系统手势后，仅首次 Cancel 清除四个有效触点，重复取消不产生残留，转入暂停时音频、触点、待提交输入均为零。持续滑动中断单列已知问题。",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "PROD-HARMONY-RUNTIME-AC-004 外部同步测量。需同步录音录像首尾各十个闪标，算亮屏减出声时间，两组中位数绝对值均 ≤30 ms，组间差绝对值 ≤10 ms。用户确认暂无外拍设备，保留待验证。",
+      "state": "BLOCKED",
+      "reason": "缺验证命令"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+#include "runtime.h"
 #include "diagnostic.h"
 #include "orbit.h"
 #include "library.h"
@@ -26,13 +27,13 @@ OH_AudioRenderer *audio = nullptr;
 OutputGuard output;
 int64_t nextRouteCheck = 0;
 OH_AudioRoutingManager *routing = nullptr;
-int16_t pcm[(prefill + length) * 2];
+const auto &pulses = diagnosticPcm();
 int64_t songFrames = 30 * 48000;
-std::vector<int16_t> clicks;
+hrk::Pcm song;
 tap::Chart chart;
 tap::Stage stage;
 std::unique_ptr<tap::Round> game;
-tap::Tape lastTape{};
+hrk::Replay lastTape{};
 std::vector<tap::Result> previous;
 int mode = 0;
 library::Store store{""};
@@ -65,10 +66,6 @@ std::string bestLabel(int level)
         return "加载失败";
     }
 }
-int64_t nsAt(int64_t frame)
-{
-    return frame * 1000000000LL / 48000;
-}
 int selection = -1;
 void prepare(int level)
 {
@@ -79,22 +76,21 @@ void prepare(int level)
         auto wav = tap::music();
         auto next = tap::compileSong(tap::orbit(level == 2), tap::duration(wav));
         songFrames = (wav.size() - 22) / 2;
-        clicks.assign(prefill * 2, 0);
-        clicks.insert(clicks.end(), wav.begin() + 22, wav.end());
+        song.samples.assign(wav.begin() + 22, wav.end());
         chart = std::move(next);
         selection = level;
         return;
     }
     selection = 0;
     songFrames = 30 * 48000;
-    clicks.clear();
+    song.samples.clear();
     chart = tap::compile(tap::practice());
-    clicks.resize((songFrames + prefill) * 2);
+    song.samples.resize(songFrames * 2);
     for (auto t : chart.cues)
     {
-        auto startFrame = prefill + t * 48 / tap::ms;
-        for (int i = 0; i < 480 && startFrame + i < prefill + songFrames; i++)
-            clicks[2 * (startFrame + i)] = clicks[2 * (startFrame + i) + 1] = sample(prefill + i);
+        auto startFrame = t * 48 / tap::ms;
+        for (int i = 0; i < 480 && startFrame + i < songFrames; i++)
+            song.samples[2 * (startFrame + i)] = song.samples[2 * (startFrame + i) + 1] = sample(prefill + i);
     }
 }
 int64_t cursor = 0, base = 0, pos = 0, stamp = 0, raw = 0;
@@ -173,11 +169,24 @@ void stop(const char *reason)
     }
     dirty = true;
     state = reason;
-    if (game && state == "暂停")
-        game->pause(tap::correct(nsAt(pos), settings.input));
+    if (game && game->state() == hrk::SessionState::Playing)
+    {
+        if (state == "暂停")
+        {
+            const auto pending = game->queued();
+            if (!game->suspend())
+                state = "暂停失败 · 请重试";
+            else if (pending)
+                OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM2",
+                             "pause pending=%{public}d remaining=%{public}d inputs=%{public}d", int(pending),
+                             int(game->queued()), int(game->tape().events.size()));
+        }
+        else
+            game->stop();
+    }
     OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1",
                  "%{public}s frame=%{public}lld audio=%{public}d contacts=%{public}d pending=%{public}d", reason,
-                 (long long)pos, audio != nullptr, (int)touch.fingers.size(), (int)queue.pending.size());
+                 (long long)pos, audio != nullptr, (int)touch.fingers.size(), (int)queue.pending());
     stamp = 0;
 }
 OH_AudioData_Callback_Result writeData(OH_AudioRenderer *, void *, void *out, int32_t bytes)
@@ -199,7 +208,7 @@ OH_AudioData_Callback_Result writeData(OH_AudioRenderer *, void *, void *out, in
     }
     auto n = std::min(frames - skip, prefill + (game ? songFrames : length) - from);
     if (n > 0)
-        memcpy(dst + skip * 2, (game ? clicks.data() : pcm) + from * 2, n * 4);
+        memcpy(dst + skip * 2, (game ? song : pulses).samples.data() + (from - prefill) * 2, n * 4);
     cursor += frames;
     return AUDIO_DATA_CALLBACK_RESULT_VALID;
 }
@@ -243,6 +252,18 @@ void start(bool resume, bool automatic = false)
     if (!resume)
     {
         queue = Window{};
+        if (!game && !calibrating)
+        {
+            try
+            {
+                queue.open();
+            }
+            catch (const std::exception &)
+            {
+                state = "诊断加载失败 · 请重试";
+                return;
+            }
+        }
         touch = Touch{};
         pos = 0;
         flashes = 0;
@@ -267,6 +288,11 @@ void start(bool resume, bool automatic = false)
         stop("暂停");
         return;
     }
+    if (game && !game->start(now()))
+    {
+        stop("会话失败 · 请重试");
+        return;
+    }
     watch = {0, now()};
     state = "播放";
     progressed = false;
@@ -288,53 +314,60 @@ bool draw()
     View v(width, height);
     rect(0, 0, width, height, 0.03, 0.05, 0.09);
     rect(v.x, v.y, v.w, v.h, 0.08, 0.15, 0.23);
-    auto render = audio && stamp ? nsAt(base) + library::renderTime(raw, stamp, now()) : nsAt(pos);
+    auto render = (calibrating || raw < prefill) && audio && stamp ? nsAt(base) + library::renderTime(raw, stamp, now())
+                                                                   : nsAt(pos);
     auto f = calibrating ? pos : displayFrame(pos, 0);
     if (game)
     {
-        auto t = settings.display(render, chart.end);
-        auto unit = v.w / 1600;
-        auto box = [&](double x, double y, double w, double h, float r, float g, float b) {
-            rect(v.x + (x - w / 2) * unit, v.y + (y - h / 2) * unit, w * unit, h * unit, r, g, b);
-        };
-        auto line = selection ? 0. : chart.y(t);
-        auto beat = std::upper_bound(chart.cues.begin(), chart.cues.end(), t);
-        bool pulse =
-            render + settings.visual * tap::ms >= 0 && beat != chart.cues.begin() && t - *(beat - 1) < 70000000;
-        if (t < 2000 * tap::ms)
+        if (!game->render(now(), [&](int64_t t) {
+                auto unit = v.w / 1600;
+                auto box = [&](double x, double y, double w, double h, float r, float g, float b) {
+                    rect(v.x + (x - w / 2) * unit, v.y + (y - h / 2) * unit, w * unit, h * unit, r, g, b);
+                };
+                auto line = selection ? 0. : chart.y(t);
+                auto beat = std::upper_bound(chart.cues.begin(), chart.cues.end(), t);
+                bool pulse =
+                    render + settings.visual * tap::ms >= 0 && beat != chart.cues.begin() && t - *(beat - 1) < 70000000;
+                if (t < 2000 * tap::ms)
+                {
+                    for (int i = 0; i < 4; i++)
+                        box(680 + i * 80, 350, 56, 16, i <= t / (500 * tap::ms) ? .95 : .24, .7, .4);
+                }
+                if (selection)
+                {
+                    glViewport(v.x, height - v.y - v.h, v.w, v.h);
+                    glScissor(v.x, height - v.y - v.h, v.w, v.h);
+                    if (!stage.draw(chart, *game, t, pulse))
+                        return false;
+                }
+                else
+                {
+                    box(800, line, 1480, pulse ? 9 : 4, .45, .93, .88);
+                    for (double x : {480., 1120.})
+                    {
+                        box(x, 450, 2, 900, .16, .27, .36);
+                        box(x, line, 144, 34, .18, .42, .48);
+                        box(x, line, 138, 28, .08, .15, .23);
+                    }
+                    for (auto n : chart.notes)
+                    {
+                        if (game->hit.count(n.id))
+                            continue;
+                        auto dt = (n.t - t) / 1e9;
+                        auto y = line - dt * 520;
+                        if (y < 20 || dt < -.12)
+                            continue;
+                        box(n.x, y, 132, 32, .14, .49, .61);
+                        box(n.x, y, 124, 22, dt <= .12 ? 1 : .43, .91, dt <= .12 ? .45 : 1);
+                    }
+                }
+                rect(v.x, v.y + v.h - 8, v.w * t / chart.end, 8, .4, .9, .8);
+                return true;
+            }))
         {
-            for (int i = 0; i < 4; i++)
-                box(680 + i * 80, 350, 56, 16, i <= t / (500 * tap::ms) ? .95 : .24, .7, .4);
+            eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+            return false;
         }
-        if (selection)
-        {
-            glViewport(v.x, height - v.y - v.h, v.w, v.h);
-            glScissor(v.x, height - v.y - v.h, v.w, v.h);
-            if (!stage.draw(chart, *game, t, pulse))
-                return false;
-        }
-        else
-        {
-            box(800, line, 1480, pulse ? 9 : 4, .45, .93, .88);
-            for (double x : {480., 1120.})
-            {
-                box(x, 450, 2, 900, .16, .27, .36);
-                box(x, line, 144, 34, .18, .42, .48);
-                box(x, line, 138, 28, .08, .15, .23);
-            }
-            for (auto n : chart.notes)
-            {
-                if (game->hit.count(n.id))
-                    continue;
-                auto dt = (n.t - t) / 1e9;
-                auto y = line - dt * 520;
-                if (y < 20 || dt < -.12)
-                    continue;
-                box(n.x, y, 132, 32, .14, .49, .61);
-                box(n.x, y, 124, 22, dt <= .12 ? 1 : .43, .91, dt <= .12 ? .45 : 1);
-            }
-        }
-        rect(v.x, v.y + v.h - 8, v.w * t / chart.end, 8, .4, .9, .8);
     }
     else if (audio && stamp &&
              (calibrating ? calibration.flash(render + preview * tap::ms)
@@ -379,8 +412,11 @@ void tick()
         auto t = now();
         if (result || ns <= 0)
         {
-            if (t - watch.since >= 1000000000)
-                stop("ClockStall · 请重试");
+            if (game)
+                game->update(nsAt(pos), 0, t);
+            if (game ? game->failed : t - watch.since >= 1000000000)
+                stop(game && game->fault() == hrk::FaultCause::EofTimeout ? "EofTimeout · 请重试"
+                                                                          : "ClockStall · 请重试");
             return;
         }
         if (std::abs(t - ns) > 1000000000)
@@ -390,7 +426,7 @@ void tick()
         }
         if (freezeFrame)
             frame = watch.frame;
-        if (!watch.progress(frame, t))
+        if (game ? frame < raw : !watch.progress(frame, t))
         {
             stop("ClockStall · 请重试");
             return;
@@ -403,15 +439,17 @@ void tick()
             progressed = true;
             OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1", "progress");
         }
-        // Inject at the first measured crossing, before advancing the watermark.
         if (game)
         {
+            const bool finished = game->update(nsAt(pos), raw >= prefill ? stamp : 0, t);
             if (game->failed)
             {
-                stop("输入溢出 · 请重试");
+                stop(game->fault() == hrk::FaultCause::ClockStall   ? "ClockStall · 请重试"
+                     : game->fault() == hrk::FaultCause::EofTimeout ? "EofTimeout · 请重试"
+                                                                    : "输入异常 · 请重试");
                 return;
             }
-            if (game->advance(mode == 20 ? settings.judge(nsAt(pos)) : nsAt(pos)))
+            if (finished)
             {
                 if (!checkOutput(false, true))
                 {
@@ -423,7 +461,7 @@ void tick()
                     stop("回放不一致 · 请重试");
                     return;
                 }
-                lastTape = game->tape;
+                lastTape = game->tape();
                 previous = game->results;
                 stop("结算");
                 OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM2",
@@ -568,7 +606,7 @@ void input(XC *c, void *w)
         return;
     View v(width, height);
     bool playing = game && mode == 20 && stamp && raw >= prefill;
-    auto delta = int64_t(e.timeStamp) - stamp;
+
     if (playing && std::abs(now() - int64_t(e.timeStamp)) > 1000000000)
     {
         stop("触摸时钟异常 · 请退出");
@@ -576,12 +614,13 @@ void input(XC *c, void *w)
     }
     auto submit = [&](int id, Point p, tap::Action action) {
         if (playing)
-            game->push({tap::correct(nsAt(pos) + delta, settings.input), p.x * 1600, p.y * 900, false, id, action});
+            game->submit(
+                {int64_t(e.timeStamp), p.valid() ? p.x * 1600 : 0, p.valid() ? p.y * 900 : 0, false, id, action});
     };
     if (e.type == OH_NATIVEXCOMPONENT_CANCEL)
     {
         if (playing)
-            game->pause(tap::correct(nsAt(pos) + delta, settings.input));
+            game->submit({int64_t(e.timeStamp), 0, 0, true});
         cancelAll();
         return;
     }
@@ -652,7 +691,14 @@ void input(XC *c, void *w)
     if (calibrating)
     {
         if (stamp && raw >= prefill)
-            calibration.tap(nsAt(pos) + delta);
+        {
+            hrk::ClockMapper mapper;
+            mapper.anchor(0, 0);
+            mapper.synchronize(stamp, nsAt(pos));
+            int64_t time;
+            if (mapper.map(e.timeStamp, time) == hrk::Error::Ok)
+                calibration.tap(time);
+        }
         return;
     }
     if (stamp && raw >= prefill)
@@ -691,11 +737,11 @@ void inject(int cmd)
         checkOverflow();
         break;
     case 8: {
-        int late = queue.late, pending = queue.pending.size(), count = queue.count;
+        int late = queue.late, pending = queue.pending(), count = queue.count;
         queue.push(queue.watermark);
         OH_LOG_Print(LOG_APP, LOG_INFO, 1, "PFHM1",
                      "late delta=%{public}d pendingDelta=%{public}d countDelta=%{public}d", queue.late - late,
-                     (int)queue.pending.size() - pending, queue.count - count);
+                     (int)queue.pending() - pending, queue.count - count);
         break;
     }
     case 9:
@@ -768,9 +814,12 @@ napi_value command(napi_env env, napi_callback_info info)
         try
         {
             notice.clear();
+            game.reset();
             prepare(cmd / 10 - 2);
             cmd = 20 + cmd % 10;
-            auto next = std::make_unique<tap::Round>(chart);
+            auto next = std::make_unique<tap::Round>(chart, song, settings.timing());
+            if (cmd == 20 && !next->play())
+                throw std::runtime_error("HRK load");
             if (cmd == 21)
                 next->autoplay();
             if (cmd == 22 && (previous.empty() || !next->load(lastTape)))
@@ -816,6 +865,7 @@ napi_value command(napi_env env, napi_callback_info info)
     {
         stop("就绪");
         game.reset();
+        queue = Window{};
         calibrating = false;
         calibration = {};
         mode = 0;
@@ -869,11 +919,6 @@ napi_value command(napi_env env, napi_callback_info info)
 } // namespace
 void RegisterTablet(napi_env env, napi_value exports)
 {
-    static std::once_flag init;
-    std::call_once(init, [] {
-        for (int i = 0; i < length + prefill; i++)
-            pcm[i * 2] = pcm[i * 2 + 1] = sample(i);
-    });
     napi_value obj, fn;
     XC *c = nullptr;
     if (napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &obj) == napi_ok &&

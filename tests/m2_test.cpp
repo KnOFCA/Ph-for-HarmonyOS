@@ -1,3 +1,4 @@
+#include "host_round.h"
 #include "practice.h"
 #include <iostream>
 using namespace pfh::tap;
@@ -74,7 +75,7 @@ int main(int argc, char **argv)
             for (int64_t edge : {60 * ms, 120 * ms})
                 for (int d : {-1, 0, 1})
                 {
-                    Round r(c);
+                    HostRound r(c);
                     auto t = first.t + sign * (edge + d);
                     r.push({t, first.x + 72, c.y(t)});
                     r.advance(endNs + slack);
@@ -84,13 +85,13 @@ int main(int argc, char **argv)
                 }
         for (int dx : {71, 72, 73})
         {
-            Round edge(c);
+            HostRound edge(c);
             edge.push({first.t, first.x + dx, c.y(first.t)});
             edge.advance(endNs + slack);
             CHECK(edge.p == (dx <= 72));
         }
         c.notes.resize(10);
-        Round r(c);
+        HostRound r(c);
         for (int i = 0; i < 10; i++)
         {
             auto n = c.notes[i];
@@ -101,31 +102,31 @@ int main(int argc, char **argv)
         CHECK(r.score() == 810000 && r.best == 9 && r.combo == 0 && r.lateHits == 3 && !r.early);
         CHECK(r.timingText() == "0  \u665a 3");
         c.notes = {{9, first.t, 500}, {3, first.t, 500}, {1, first.t, 510}};
-        Round closest(c);
+        HostRound closest(c);
         closest.push({first.t, 510, c.y(first.t)});
         closest.advance(endNs + slack);
         CHECK(closest.results.front().id == 1);
-        Round tie(c);
+        HostRound tie(c);
         tie.push({first.t, 500, c.y(first.t)});
         tie.advance(endNs + slack);
         CHECK(tie.results.front().id == 3 && tie.p == 1);
         c.notes = {{2, first.t, 510}, {1, first.t + ms, 500}};
-        Round timing(c);
+        HostRound timing(c);
         timing.push({first.t, 500, c.y(first.t)});
         timing.advance(endNs + slack);
         CHECK(timing.results.front().id == 2 && timing.miss == 1);
         return 0;
     }
     CHECK(mode == "replay");
-    Round perfect(c);
+    HostRound perfect(c);
     perfect.autoplay();
     CHECK(!perfect.advance(endNs + slack - 1));
     CHECK(perfect.advance(endNs + slack));
     CHECK(!perfect.advance(endNs + slack + 1));
     CHECK(perfect.score() == 1000000 && perfect.best == c.notes.size());
-    Round r(c);
+    HostRound r(c);
     r.push({first.t + ms, first.x, c.y(first.t)});
-    r.push({correct(first.t + 19 * ms, 20), first.x, c.y(first.t)});
+    r.push({first.t - ms, first.x, c.y(first.t)});
     r.advance(first.t + slack);
     CHECK(!r.push({first.t, 0, 0}) && r.late == 1);
     r.pause(first.t + slack);
@@ -133,43 +134,43 @@ int main(int argc, char **argv)
     CHECK(r.advance(endNs + slack));
     CHECK(r.late == 1 && r.timingText() == "1  \u665a 1");
     CHECK(r.early == 1 && r.g == 1 && r.results.back().error == windowNs);
-    CHECK(r.results.front().error == -ms && r.tape.events[2].interruption);
+    CHECK(r.results.front().error == -ms && decode(r.tape().events[2]).interruption);
     for (int hz : {30, 60, 120})
     {
-        Round replay(c);
-        CHECK(replay.load(r.tape));
+        HostRound replay(c);
+        CHECK(replay.load(r.tape()));
         for (int64_t t = 0; t < endNs; t += 1000000000 / hz)
             if (std::rand() % 4)
                 replay.advance(t);
         CHECK(replay.advance(endNs + slack));
         CHECK(replay.results == r.results);
     }
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 5; i++)
     {
-        auto tape = r.tape;
-        tape.key[i]++;
-        Round bad(c);
+        auto tape = r.tape();
+        corrupt(tape, i);
+        HostRound bad(c);
         CHECK(!bad.load(tape));
     }
-    Round hands(c);
+    HostRound hands(c, {20, 0});
     for (auto n : c.notes)
     {
         auto t = n.t + (n.id % 2 ? 50 : -80) * ms;
         auto raw = t + 20 * ms;
-        hands.push({correct(raw, 20), n.x, c.y(t)});
+        hands.push({raw, n.x, c.y(t)});
     }
-    CHECK(hands.advance(endNs + slack));
+    CHECK(hands.advance(endNs + slack + 20 * ms));
     CHECK(hands.p == 34 && hands.g == 34 && hands.score() == 850000 && hands.best == 68);
     for (int hz : {30, 60, 120})
     {
-        Round copy(c);
-        CHECK(copy.load(hands.tape));
+        HostRound copy(c);
+        CHECK(copy.load(hands.tape()));
         for (int64_t t = 0; t < endNs; t += 1000000000 / hz)
             if (std::rand() % 3)
                 copy.advance(t);
         CHECK(copy.advance(endNs + slack) && copy.results == hands.results);
     }
-    Round flood(c);
+    HostRound flood(c);
     for (int i = 0; i < 257; i++)
         flood.push({0, 0, 0});
     CHECK(flood.failed && !flood.advance(endNs + slack));

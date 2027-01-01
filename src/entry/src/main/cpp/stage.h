@@ -1,5 +1,5 @@
 #pragma once
-#include "practice.h"
+#include "rules.h"
 #include <GLES3/gl3.h>
 namespace pfh::tap
 {
@@ -56,7 +56,7 @@ void main(){color=vec4(shade,1.);})");
     }
 
   public:
-    bool draw(const Chart &c, const Round &r, int64_t t, bool pulse)
+    bool draw(const Chart &c, const Statistics &r, int64_t t, bool pulse)
     {
         if (!program && !init())
             return false;

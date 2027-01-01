@@ -68,3 +68,11 @@ DAL-W20，HarmonyOS 7.0.0.130，API 26，60 Hz，SPEAKER，横屏 3036 × 1952�
 [M3 独立复核](../../../.sdd/m3-song/review.json)通过。DAL-W20 FAST 两档自动和回放各一次结算，播放帧在曲尾后 40–45 ms 收束。用户确认暂停、重试、返回正常。完整 T6、T8 仍待后续验证。
 
 M4 进行中。见[任务卡](../../../.sdd/m4-library/task.json)、[设备记录](../../../.sdd/m4-library/device.json)和[复测步骤](../../../docs/M4-library.md)。主机断言与设备子集分开记录，尚未独立复核或签署验收。
+
+## 2027-01-01 HRK 重构后复测
+
+[人工复核](../../../.sdd/hrk-runtime/manual-review.md) · [日志摘录](../../../.sdd/hrk-runtime/manual.json)
+
+- TEST-002 已知问题。DAL-W20 四指移动时，系统 FourFingerTouchFSM 于 15:09:20.668 识别滑动，3 ms 后应用收到 Cancel，触点由 4 降到 0，后续三次取消无残留，随后失焦暂停。四指持续滑动中断，按用户决定暂留。静止同押保持 1039 ms 后正常释放。取消发生在暂停前。
+- FAST 与 NORMAL 断开 NEARLINK 后自动暂停，确认后分别从 2880、78480 帧外放续播。
+- AC-004 外部音画测量暂缓。12 秒外放预览主观同步，未测首尾中位数，原验收条件保持不变。

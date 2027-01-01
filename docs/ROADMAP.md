@@ -2,9 +2,9 @@
 
 [架构设计](proposals/rhythm-architecture.md) · [实施方案与测试矩阵](proposals/rhythm-plan.md) · [现行系统规格](../SPEC.md)
 
-**DAL-W20 已完成《双轨》两档真人试玩。** [用户确认](../.sdd/m3-song/hand.json)四种形状可辨、同押和移动长按正常。谱面打磨及点击反馈暂缓。玩家观察到提示音先于色块到线，M4 再分别调整视觉和输入偏移。
+**DAL-W20 已完成《双轨》两档真人试玩。** [用户确认](../.sdd/m3-song/hand.json)四种形状可辨、同押和移动长按正常。谱面打磨及点击反馈暂缓。M4 已提供独立的视觉和输入偏移。HRK 重构后外放预览主观同步，外测暂缓。四指滑动触发系统手势列为[已知问题](../specs/product/harmony-runtime/validation.md)。
 
-M0 已于 2026-12-31 通过[独立复核](../.sdd/m0-baseline/review.json)并归档，当前应用保留时间轴自检并提供 M1 诊断。系统与功能契约见[系统规格](../SPEC.md)，T0 真机自测与复核结果见[验证记录](../VALIDATION.md)。[M1 实测](../specs/product/harmony-runtime/validation.md)已通过[独立复核](../.sdd/m1-tablet/review.json)并归档，[M2 试玩](M2-tap.md)已通过[独立复核](../.sdd/m2-tap/review.json)并归档，[M3](../.sdd/m3-song/review.json) 已复核归档，M4–M5 尚未实施，正式批准与产品验收待定。
+M0 已于 2026-12-31 通过[独立复核](../.sdd/m0-baseline/review.json)并归档，当前应用保留时间轴自检并提供 M1 诊断。系统与功能契约见[系统规格](../SPEC.md)，T0 真机自测与复核结果见[验证记录](../VALIDATION.md)。[M1 实测](../specs/product/harmony-runtime/validation.md)已通过[独立复核](../.sdd/m1-tablet/review.json)并归档，[M2 试玩](M2-tap.md)已通过[独立复核](../.sdd/m2-tap/review.json)并归档，[M3](../.sdd/m3-song/review.json) 已复核归档，M4 已实现并完成部分真机回归，独立复核待办，M5 尚未完成，正式批准与产品验收待定。
 
 ## 交付节点
 

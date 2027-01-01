@@ -39,3 +39,7 @@ M1 真人复测发现运行时 TASK-003 的 FAST 真实换路漏停，P0，详�
 M3 [m3-song](.sdd/m3-song/task.json) 已通过[独立复核](.sdd/m3-song/review.json)并归档。覆盖演奏规则 AC-001–004 与曲库 AC-001 的难度子集。[两档试玩](.sdd/m3-song/hand.json)通过，谱面打磨和点击反馈暂缓。
 
 M4 [m4-library](.sdd/m4-library/task.json) 已启动，覆盖曲库 001–003 与运行时 001、003。见[复测步骤](docs/M4-library.md)，待完整 T5–T7 真机证据和独立复核。
+
+## 2027-01-01 HRK 运行时重构
+
+[hrk-runtime](.sdd/hrk-runtime/task.json) 已实施并完成主机、真机回归。保留 PROD-HARMONY-RUNTIME-AC-004 外测待办，用户决定暂缓。DAL-W20 四指移动冲突按[已知问题](specs/product/harmony-runtime/validation.md)跟踪。独立复核、产品验收和发布另行记录。

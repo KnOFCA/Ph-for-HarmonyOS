@@ -1,0 +1,604 @@
+{
+  "model": "DAL-W20",
+  "system": "7.0.0.130(SP12C00E130R5P5)",
+  "api": 26,
+  "refreshHz": {
+    "tapSample": 120,
+    "diagnosticSample": 60
+  },
+  "outputType": 2,
+  "kernel": "365681e5a1b044763920e848e44da261e02dbd33",
+  "hap": "19e052bb313a5f9b47de2eb57ae8c46406e585ca276b05c0ca9f5b12e69b2649",
+  "sources": {
+    "src/entry/src/main/cpp/diagnostic.h": "a51801e8f0bfe38aa58112dab973d1d99066eeb820f2d3d980026f9701e0db76",
+    "src/entry/src/main/cpp/library.h": "7c4f18bb3313e0ead68a4e8137bb331a03995d122c203601376db6279abab20b",
+    "src/entry/src/main/cpp/orbit.h": "cf620e7ac59545a33bfa6f3400552e23bd41b81441f0a3b2f39d5f7695e81ba5",
+    "src/entry/src/main/cpp/practice.h": "03bddd8f989e50f9704d5e446a04c13bfa6198cc042ef3e16a8915bcea495563",
+    "src/entry/src/main/cpp/rules.h": "3905cd288994c0c0bd2ae653a6769501d892145091394e28ef55712c3279882e",
+    "src/entry/src/main/cpp/runtime.h": "f523bf1ae8f7653f1b3d76c803b7b8eed2ecb7f2bfc210bc52ee3e3365deb8ca",
+    "src/entry/src/main/cpp/stage.h": "66ccd934fffb5d1320b781a2c9785657310c5760c6e6b9242cbd18c60262e402",
+    "src/entry/src/main/cpp/timeline.h": "88ff9c3904cce6b9d27176261f8a17436cc3c2682e8ecfaca560fe20b082c6b8",
+    "src/entry/src/main/cpp/bridge.cpp": "e214b4180af3ca8b64473740fa5887bce47eb920c4fb8a9241b4168dc7493abc",
+    "src/entry/src/main/cpp/tablet.cpp": "1917938bc34bd34dfbe0d81e900659942d0e9bf7a6aacbf8ec890a88c4561427",
+    "src/entry/src/main/cpp/CMakeLists.txt": "adba25d3e0afbc747d7aaea2ffe15dbccf41ea782d5525e8d096f63636eb82f4",
+    "src/entry/src/main/ets/pages/Index.ets": "46f40d2f72ab040adc03e5ea7a6f3907e910baf56892bbcb706817d86f913cfc",
+    "src/entry/src/main/ets/entryability/EntryAbility.ets": "bf583aa6fbf1f9e2cbd03e0b18eab4580105861b2137f1dfbb6d554acdd1be6a",
+    "src/entry/src/main/module.json5": "8b93bb8b4b200c0d4a973f30c77378685043c378d84c8b60598c15559b0a31cb"
+  },
+  "probe": "第 5 拍 · 3000 ms",
+  "live": [
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "Tap 30",
+      "暂停  手打  FAST  1 / 30 s  连击 1  P -47 ms"
+    ],
+    [
+      "Tap 30",
+      "播放  手打  FAST  3 / 30 s  连击 0  M"
+    ],
+    [
+      "Tap 30",
+      "结算  手打  FAST  14705 分  最大连击 1  P 1  G 0  Miss 67  早 1  晚 0  未提高"
+    ],
+    [
+      "Tap 30",
+      "结算  回放  FAST  14705 分  最大连击 1  P 1  G 0  Miss 67  早 1  晚 0    逐音一致"
+    ],
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ]
+  ],
+  "suite": [
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "M1",
+      "完成  FAST  3000 ms   触点 0   取消 0   迟到 0   闪标 6"
+    ],
+    [
+      "M1",
+      "播放  NORMAL  2415 ms   触点 0   取消 0   迟到 0   闪标 5"
+    ],
+    [
+      "M1",
+      "完成  NORMAL  3000 ms   触点 0   取消 0   迟到 0   闪标 6"
+    ],
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "M1",
+      "播放  FAST  1255 ms   触点 0   取消 0   迟到 0   闪标 3"
+    ],
+    [
+      "M1",
+      "暂停  FAST  1890 ms   触点 0   取消 0   迟到 0   闪标 4"
+    ],
+    [
+      "M1",
+      "播放  FAST  120 ms   触点 0   取消 0   迟到 0   闪标 1"
+    ],
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "Tap 30",
+      "播放  画面 0 ms",
+      "观察闪标与声音，无需点击"
+    ],
+    [
+      "Tap 30",
+      "播放  0/20",
+      "跟随声音轻点画面 20 次"
+    ],
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "Tap 30",
+      "播放  自动  FAST  3 / 30 s  连击 3  P 0 ms"
+    ],
+    [
+      "Tap 30",
+      "暂停  自动  FAST  4 / 30 s  连击 6  P 0 ms"
+    ],
+    [
+      "Tap 30",
+      "结算  自动  FAST  1000000 分  最大连击 68  P 68  G 0  Miss 0  早 0  晚 0"
+    ],
+    [
+      "Tap 30",
+      "结算  回放  FAST  1000000 分  最大连击 68  P 68  G 0  Miss 0  早 0  晚 0    逐音一致"
+    ],
+    [
+      "Tap 30",
+      "最佳成绩   982352",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "双轨 · 普通",
+      "最佳成绩   —",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "双轨 · 普通",
+      "结算  自动  FAST  1000000 分  最大连击 90  P 90  G 0  Miss 0  早 0  晚 0"
+    ],
+    [
+      "双轨 · 普通",
+      "结算  回放  FAST  1000000 分  最大连击 90  P 90  G 0  Miss 0  早 0  晚 0    逐音一致"
+    ],
+    [
+      "双轨 · 普通",
+      "最佳成绩   —",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "双轨 · 进阶",
+      "最佳成绩   —",
+      "输入 -42 ms     画面 0 ms"
+    ],
+    [
+      "双轨 · 进阶",
+      "结算  自动  FAST  1000000 分  最大连击 198  P 198  G 0  Miss 0  早 0  晚 0"
+    ],
+    [
+      "双轨 · 进阶",
+      "结算  回放  FAST  1000000 分  最大连击 198  P 198  G 0  Miss 0  早 0  晚 0    逐音一致"
+    ],
+    [
+      "双轨 · 进阶",
+      "最佳成绩   —",
+      "输入 -42 ms     画面 0 ms"
+    ]
+  ],
+  "events": [
+    [
+      "14:36:53.477",
+      "start base=0"
+    ],
+    [
+      "14:36:53.624",
+      "progress"
+    ],
+    [
+      "14:36:55.580",
+      "暂停 frame=93360 audio=0 contacts=0 pending=0"
+    ],
+    [
+      "14:36:55.580",
+      "pause pending=2 remaining=0 inputs=2"
+    ],
+    [
+      "14:37:08.235",
+      "resume frame=93360"
+    ],
+    [
+      "14:37:08.335",
+      "start base=93360"
+    ],
+    [
+      "14:37:08.465",
+      "progress"
+    ],
+    [
+      "14:37:36.600",
+      "finish mode=20 score=14705 p=1 g=0 miss=67 late=0 frame=1441920"
+    ],
+    [
+      "14:37:42.865",
+      "start base=0"
+    ],
+    [
+      "14:37:42.997",
+      "progress"
+    ],
+    [
+      "14:38:13.079",
+      "finish mode=22 score=14705 p=1 g=0 miss=67 late=0 frame=1442400"
+    ],
+    [
+      "14:38:31.097",
+      "start base=0"
+    ],
+    [
+      "14:38:31.232",
+      "progress"
+    ],
+    [
+      "14:38:34.271",
+      "end FAST round=1 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:34.338",
+      "start base=0"
+    ],
+    [
+      "14:38:34.456",
+      "progress"
+    ],
+    [
+      "14:38:37.499",
+      "end FAST round=2 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:37.569",
+      "start base=0"
+    ],
+    [
+      "14:38:37.686",
+      "progress"
+    ],
+    [
+      "14:38:40.730",
+      "end FAST round=3 frame=146400 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:40.799",
+      "start base=0"
+    ],
+    [
+      "14:38:40.931",
+      "progress"
+    ],
+    [
+      "14:38:43.966",
+      "end FAST round=4 frame=146400 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:44.035",
+      "start base=0"
+    ],
+    [
+      "14:38:44.167",
+      "progress"
+    ],
+    [
+      "14:38:47.191",
+      "end FAST round=5 frame=145920 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:47.260",
+      "start base=0"
+    ],
+    [
+      "14:38:47.380",
+      "progress"
+    ],
+    [
+      "14:38:50.421",
+      "end FAST round=6 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:50.496",
+      "start base=0"
+    ],
+    [
+      "14:38:50.615",
+      "progress"
+    ],
+    [
+      "14:38:53.660",
+      "end FAST round=7 frame=146400 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:53.735",
+      "start base=0"
+    ],
+    [
+      "14:38:53.856",
+      "progress"
+    ],
+    [
+      "14:38:56.897",
+      "end FAST round=8 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:38:56.965",
+      "start base=0"
+    ],
+    [
+      "14:38:57.083",
+      "progress"
+    ],
+    [
+      "14:39:00.119",
+      "end FAST round=9 frame=145920 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:00.176",
+      "start base=0"
+    ],
+    [
+      "14:39:00.314",
+      "progress"
+    ],
+    [
+      "14:39:03.339",
+      "end FAST round=10 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:07.792",
+      "start base=0"
+    ],
+    [
+      "14:39:08.132",
+      "progress"
+    ],
+    [
+      "14:39:11.172",
+      "end NORMAL round=1 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:11.419",
+      "start base=0"
+    ],
+    [
+      "14:39:11.684",
+      "progress"
+    ],
+    [
+      "14:39:14.727",
+      "end NORMAL round=2 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:14.960",
+      "start base=0"
+    ],
+    [
+      "14:39:15.210",
+      "progress"
+    ],
+    [
+      "14:39:18.267",
+      "end NORMAL round=3 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:18.493",
+      "start base=0"
+    ],
+    [
+      "14:39:18.755",
+      "progress"
+    ],
+    [
+      "14:39:21.802",
+      "end NORMAL round=4 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:22.036",
+      "start base=0"
+    ],
+    [
+      "14:39:22.300",
+      "progress"
+    ],
+    [
+      "14:39:25.330",
+      "end NORMAL round=5 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:25.571",
+      "start base=0"
+    ],
+    [
+      "14:39:25.818",
+      "progress"
+    ],
+    [
+      "14:39:28.862",
+      "end NORMAL round=6 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:29.096",
+      "start base=0"
+    ],
+    [
+      "14:39:29.361",
+      "progress"
+    ],
+    [
+      "14:39:32.403",
+      "end NORMAL round=7 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:32.640",
+      "start base=0"
+    ],
+    [
+      "14:39:32.891",
+      "progress"
+    ],
+    [
+      "14:39:35.944",
+      "end NORMAL round=8 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:36.176",
+      "start base=0"
+    ],
+    [
+      "14:39:36.440",
+      "progress"
+    ],
+    [
+      "14:39:39.483",
+      "end NORMAL round=9 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:39.716",
+      "start base=0"
+    ],
+    [
+      "14:39:39.979",
+      "progress"
+    ],
+    [
+      "14:39:43.023",
+      "end NORMAL round=10 frame=146640 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:51.721",
+      "start base=0"
+    ],
+    [
+      "14:39:51.853",
+      "progress"
+    ],
+    [
+      "14:39:53.738",
+      "simulate route"
+    ],
+    [
+      "14:39:53.749",
+      "output stop type=2 notified=1"
+    ],
+    [
+      "14:39:53.776",
+      "暂停 frame=90720 audio=0 contacts=0 pending=0"
+    ],
+    [
+      "14:39:55.935",
+      "resume frame=90720"
+    ],
+    [
+      "14:39:55.947",
+      "start base=90720"
+    ],
+    [
+      "14:39:56.078",
+      "progress"
+    ],
+    [
+      "14:39:57.216",
+      "end FAST round=1 frame=146160 last=144000 count=2 late=0 flash=6"
+    ],
+    [
+      "14:39:57.273",
+      "start base=0"
+    ],
+    [
+      "14:39:57.390",
+      "progress"
+    ],
+    [
+      "14:40:03.102",
+      "start base=0"
+    ],
+    [
+      "14:40:03.235",
+      "progress"
+    ],
+    [
+      "14:40:07.707",
+      "start base=0"
+    ],
+    [
+      "14:40:07.842",
+      "progress"
+    ],
+    [
+      "14:40:15.646",
+      "start base=0"
+    ],
+    [
+      "14:40:15.776",
+      "progress"
+    ],
+    [
+      "14:40:19.817",
+      "暂停 frame=192720 audio=0 contacts=0 pending=0"
+    ],
+    [
+      "14:40:21.975",
+      "resume frame=192720"
+    ],
+    [
+      "14:40:21.987",
+      "start base=192720"
+    ],
+    [
+      "14:40:22.103",
+      "progress"
+    ],
+    [
+      "14:40:48.185",
+      "finish mode=21 score=1000000 p=68 g=0 miss=0 late=0 frame=1442400"
+    ],
+    [
+      "14:40:55.889",
+      "start base=0"
+    ],
+    [
+      "14:40:56.019",
+      "progress"
+    ],
+    [
+      "14:41:26.094",
+      "finish mode=22 score=1000000 p=68 g=0 miss=0 late=0 frame=1441920"
+    ],
+    [
+      "14:41:36.075",
+      "start base=0"
+    ],
+    [
+      "14:41:36.210",
+      "progress"
+    ],
+    [
+      "14:42:54.290",
+      "finish mode=21 score=1000000 p=90 g=0 miss=0 late=0 frame=3746160"
+    ],
+    [
+      "14:43:46.557",
+      "start base=0"
+    ],
+    [
+      "14:43:46.689",
+      "progress"
+    ],
+    [
+      "14:45:04.764",
+      "finish mode=22 score=1000000 p=90 g=0 miss=0 late=0 frame=3746160"
+    ],
+    [
+      "14:45:14.577",
+      "start base=0"
+    ],
+    [
+      "14:45:14.711",
+      "progress"
+    ],
+    [
+      "14:46:32.789",
+      "finish mode=21 score=1000000 p=198 g=0 miss=0 late=0 frame=3746640"
+    ],
+    [
+      "14:46:35.552",
+      "start base=0"
+    ],
+    [
+      "14:46:35.672",
+      "progress"
+    ],
+    [
+      "14:47:53.752",
+      "finish mode=22 score=1000000 p=198 g=0 miss=0 late=0 frame=3745920"
+    ]
+  ]
+}

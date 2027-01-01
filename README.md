@@ -2,7 +2,9 @@
 
 HarmonyOS DAL-W20 平板 Stage 工程。ArkUI 首页通过 Node-API 调用 HRK 的 TimingMap，前四拍为 120 BPM，此后为 60 BPM，第 5 拍应显示 3000 ms。首页保留时间轴自检，可选择 [M3《双轨》普通或进阶](docs/M3-song.md)，也可启动 [M2 单曲练习](docs/M2-tap.md)、自动演奏和局内回放。原有脉冲音频、闪标与多指测试位于「M1 诊断」。
 
-[M0 契约与基线](docs/ROADMAP.md)已归档，[M1 平板诊断](specs/product/harmony-runtime/validation.md)已通过[独立复核](.sdd/m1-tablet/review.json)并归档。[M2 单曲试玩](.sdd/m2-tap/review.json)已复核归档。[M3 双轨](.sdd/m3-song/review.json)已复核归档。[功能规格索引](SPEC.md#4-功能索引) · [T0 至 M3 验证记录](VALIDATION.md)
+[M0 契约与基线](docs/ROADMAP.md)已归档，[M1 平板诊断](specs/product/harmony-runtime/validation.md)已通过[独立复核](.sdd/m1-tablet/review.json)并归档。[M2 单曲试玩](.sdd/m2-tap/review.json)已复核归档。[M3 双轨](.sdd/m3-song/review.json)已复核归档。[功能规格索引](SPEC.md#4-功能索引) · [项目验证记录](VALIDATION.md)
+
+[M4 离线曲库](docs/M4-library.md)支持偏移校准、暂停恢复与本地最佳成绩。手打、自动演奏、回放和 M1 诊断末窗统一使用 HRK GameplaySession。参见[运行时设计](DESIGN.md)和[真机复核](.sdd/hrk-runtime/manual-review.md)。DAL-W20 上四指同向滑动可能触发系统手势并中断输入。外部音画同步测量暂缓。
 
 ## 构建
 

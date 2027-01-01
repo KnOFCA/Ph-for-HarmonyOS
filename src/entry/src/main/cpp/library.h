@@ -1,5 +1,7 @@
 #pragma once
 #include "practice.h"
+#include "kernel/calibration/offset.h"
+#include "kernel/time/estimator.h"
 #include "diagnostic.h"
 #include <cmath>
 #include <filesystem>
@@ -12,42 +14,35 @@ namespace pfh::library
 struct Settings
 {
     int input = 0, visual = 0;
+    hrk::TimingSettings timing() const
+    {
+        return {input, visual};
+    }
     bool valid() const
     {
-        return input >= -150 && input <= 150 && visual >= -150 && visual <= 150;
-    }
-    int64_t display(int64_t t, int64_t end) const
-    {
-        return std::clamp<int64_t>(t + visual * tap::ms, 0, end);
-    }
-    // Allow late physical taps to arrive before closing the corrected window.
-    int64_t judge(int64_t t) const
-    {
-        return tap::correct(t, std::max(input, 0));
+        return timing().valid();
     }
 };
-inline std::optional<int> suggest(std::vector<double> errors)
+inline std::optional<int> suggest(const std::vector<hrk::TimeNs> &errors)
 {
-    if (errors.size() != 20)
+    if (errors.size() != hrk::OffsetConfig{}.samples)
         return {};
-    errors.erase(errors.begin(), errors.begin() + 4);
-    auto median = [&]() {
-        std::sort(errors.begin(), errors.end());
-        return (errors[7] + errors[8]) / 2;
-    };
-    double center = median();
-    for (auto &e : errors)
-        e = std::abs(e - center);
-    if (std::abs(center) > 150 || median() > 30)
-        return {};
-    return int(std::round(center));
+    return hrk::calibrate(errors).suggestion;
 }
 // Keep prefill negative. Never extrapolate a paused or stale timestamp.
 inline int64_t renderTime(int64_t frame, int64_t stamp, int64_t now)
 {
-    auto elapsed = now - stamp;
-    auto t = (frame - prefill) * 1000000000LL / 48000;
-    return t + (stamp && std::abs(elapsed) <= 100 * tap::ms ? elapsed : 0);
+    const auto device = nsAt(frame);
+    const auto lead = nsAt(prefill);
+    if (stamp <= 0 || std::abs(now - stamp) > 100 * tap::ms)
+        return device - lead;
+    hrk::ClockEstimator clock(100 * tap::ms, 0);
+    clock.reset(1, 0);
+    clock.synchronize({stamp, device, 1});
+    hrk::TimeNs song;
+    if (now < stamp && clock.map(now, song) == hrk::Error::Ok)
+        return song - lead;
+    return clock.estimate(now, now).song - lead;
 }
 inline bool flashAt(int64_t t)
 {
@@ -56,11 +51,11 @@ inline bool flashAt(int64_t t)
 struct Calibration
 {
     bool preview = false;
-    std::vector<double> errors;
+    std::vector<hrk::TimeNs> errors;
     void tap(int64_t t)
     {
-        if (!preview && errors.size() < 20)
-            errors.push_back(std::remainder(double(t) / pfh::tap::ms, 500.0));
+        if (!preview && errors.size() < hrk::OffsetConfig{}.samples)
+            errors.push_back(static_cast<int64_t>(std::remainder(double(t), 500.0 * pfh::tap::ms)));
     }
     bool flash(int64_t t) const
     {

@@ -1,0 +1,26 @@
+[
+  {
+    "hap": "19e052bb313a5f9b47de2eb57ae8c46406e585ca276b05c0ca9f5b12e69b2649",
+    "status": "第 5 拍 · 3000 ms",
+    "best": "最佳成绩   982352",
+    "offset": "输入 -42 ms     画面 0 ms"
+  },
+  {
+    "hap": "2b05413f0490c2ba4f12d535d9d646a6879583c1e796c47ec44a25c9ca7ce182",
+    "status": "时间轴校验失败",
+    "best": "最佳成绩   982352",
+    "offset": "输入 -42 ms     画面 0 ms"
+  },
+  {
+    "hap": "d6604c72c0b11046fc364ad46c3bdac0f90c37e12c5ec572f5e44c17f1b7fd56",
+    "status": "时间轴调用失败",
+    "best": "最佳成绩   982352",
+    "offset": "输入 -42 ms     画面 0 ms"
+  },
+  {
+    "hap": "19e052bb313a5f9b47de2eb57ae8c46406e585ca276b05c0ca9f5b12e69b2649",
+    "status": "第 5 拍 · 3000 ms",
+    "best": "最佳成绩   982352",
+    "offset": "输入 -42 ms     画面 0 ms"
+  }
+]

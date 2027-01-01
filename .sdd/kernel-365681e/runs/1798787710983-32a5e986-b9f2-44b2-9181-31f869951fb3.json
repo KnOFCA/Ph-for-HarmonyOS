@@ -1,0 +1,105 @@
+{
+  "time": "2027-01-01T07:15:16.677Z",
+  "source": "7031da4e6c907feeec0d7e46d2c05c9df250c5eb3e854e5ea943ef5d56d69bb5",
+  "card": "6cd0798dd335866e8502ee48ef89fe855326fd03ef9669dbe881f9812b8e50c9",
+  "task": {
+    "goal": "将 external/kernel 从 4341776 同步到 365681e，保持框架锁定和 PFH 既有行为",
+    "outOfScope": "采用新增同步 API、修改玩法、真机验收、签名和发布",
+    "checks": [
+      {
+        "kind": "acceptance",
+        "expect": "锁定 kernel 的工作树和主仓库索引到指定提交，framework 保持原版本",
+        "argv": [
+          "node",
+          "-e",
+          "const git=(...a)=>require('node:child_process').execFileSync('git',a,{encoding:'utf8'}).trim(); for(const [path,rev] of Object.entries({'external/kernel':'365681e5a1b044763920e848e44da261e02dbd33','external/framework':'6bd5cc360c67f75f207b99708b45c87f4cd3551b'})) for(const actual of [git('rev-parse',':'+path),git('-C',path,'rev-parse','HEAD')]) require('node:assert/strict').equal(actual,rev)"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "独立配置 PFH 主机工程并加载 HRK",
+        "argv": [
+          "cmake",
+          "-S",
+          "src/entry/src/main/cpp",
+          "-B",
+          "build/kernel-365681e"
+        ]
+      },
+      {
+        "kind": "acceptance",
+        "expect": "Release 编译 HRK 运行时并链接 PFH 测试程序",
+        "argv": [
+          "cmake",
+          "--build",
+          "build/kernel-365681e",
+          "--config",
+          "Release",
+          "--parallel",
+          "4"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "验证双子模块路径、索引、配置和框架基线一致",
+        "argv": [
+          "node",
+          "--test",
+          "tests/framework-lite.test.mjs"
+        ]
+      },
+      {
+        "kind": "regression",
+        "expect": "运行全部主机用例，覆盖时间轴变速、触控、判定、回放、校准、同步与存储",
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/kernel-365681e",
+          "-C",
+          "Release",
+          "--no-tests=error",
+          "--output-on-failure"
+        ]
+      }
+    ]
+  },
+  "changed": false,
+  "state": "PASS",
+  "results": [
+    {
+      "kind": "acceptance",
+      "expect": "锁定 kernel 的工作树和主仓库索引到指定提交，framework 保持原版本",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "独立配置 PFH 主机工程并加载 HRK",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "acceptance",
+      "expect": "Release 编译 HRK 运行时并链接 PFH 测试程序",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "验证双子模块路径、索引、配置和框架基线一致",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    },
+    {
+      "kind": "regression",
+      "expect": "运行全部主机用例，覆盖时间轴变速、触控、判定、回放、校准、同步与存储",
+      "state": "PASS",
+      "code": 0,
+      "signal": null
+    }
+  ]
+}

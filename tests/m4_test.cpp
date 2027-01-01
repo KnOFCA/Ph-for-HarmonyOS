@@ -1,3 +1,4 @@
+#include "host_round.h"
 #include "library.h"
 #include <filesystem>
 #include <chrono>
@@ -7,42 +8,60 @@ namespace fs = std::filesystem;
 #define CHECK(x)                                                                                                       \
     if (!(x))                                                                                                          \
     throw std::runtime_error(#x)
+int64_t display(Settings s, int64_t t, int64_t end)
+{
+    auto c = pfh::tap::compile(pfh::tap::practice());
+    CHECK(c.end == end);
+    pfh::tap::HostRound r(c, s.timing());
+    r.advance(t);
+    int64_t shown = -1;
+    CHECK(r.render(t, [&](int64_t value) {
+        shown = value;
+        return true;
+    }));
+    return shown;
+}
 void offsets()
 {
-    std::vector<double> v(20, 20);
-    std::fill_n(v.begin(), 4, -240);
+    using namespace pfh::tap;
+    std::vector<int64_t> v(20, 20 * ms);
+    std::fill_n(v.begin(), 4, -240 * ms);
     CHECK(suggest(v) == 20);
-    v.pop_back();
+    v.push_back(20);
+    CHECK(!suggest(v));
+    v.resize(19);
     CHECK(!suggest(v));
     for (double x : {-150., 150., -20.5, 20.5, 150.1, -151.})
     {
-        v.assign(20, x);
+        v.assign(20, std::llround(x * ms));
         CHECK(std::abs(x) > 150 ? !suggest(v) : suggest(v) == std::round(x));
     }
     for (int d : {30, 31})
     {
-        v.assign(20, d);
-        std::fill_n(v.begin(), 12, -d);
+        v.assign(20, d * ms);
+        std::fill_n(v.begin(), 12, -d * ms);
         CHECK(d == 30 ? suggest(v) == 0 : !suggest(v));
     }
-    using namespace pfh::tap;
-    CHECK(correct(520 * ms, 20) == 500 * ms);
     auto c = compile(practice());
+    HostRound corrected(c, {20, 0});
+    CHECK(corrected.push({520 * ms, 0, 0}));
+    corrected.advance(560 * ms);
+    CHECK(corrected.tape().events.at(0).songTime == 500 * ms);
     for (int visual : {-150, 150})
     {
         Settings s{150, visual};
-        CHECK(s.display(0, c.end) == std::max(0, visual) * ms);
-        CHECK(s.display(c.end, c.end) == c.end + std::min(0, visual) * ms);
-        Round r(c);
+        CHECK(display(s, 0, c.end) == std::max(0, visual) * ms);
+        CHECK(display(s, c.end, c.end) == c.end + std::min(0, visual) * ms);
+        HostRound r(c, s.timing());
         auto n = c.notes.front();
         auto raw = n.t + 150 * ms;
-        r.advance(s.judge(raw));
-        CHECK(r.push({correct(raw, s.input), n.x, c.y(n.t)}));
-        r.pause(s.judge(raw));
-        CHECK(!r.advance(s.judge(c.end + slack)));
-        CHECK(r.advance(s.judge(c.end + slack + 150 * ms)) && r.p == 1);
-        Round replay(c);
-        CHECK(replay.load(r.tape) && replay.advance(c.end + slack) && replay.results == r.results);
+        r.advance(raw);
+        CHECK(r.push({raw, n.x, c.y(n.t)}));
+        r.pause(raw);
+        CHECK(!r.advance(c.end + slack));
+        CHECK(r.advance(c.end + slack + 150 * ms) && r.p == 1);
+        HostRound replay(c);
+        CHECK(replay.load(r.tape()) && replay.advance(c.end + slack) && replay.results == r.results);
     }
 }
 void syncTest()
@@ -53,8 +72,8 @@ void syncTest()
     CHECK(renderTime(28800, 1000 * ms, 990 * ms) == 490 * ms);
     CHECK(renderTime(28800, 1000 * ms, 1500 * ms) == 500 * ms);
     Settings s{-42, 20};
-    CHECK(s.display(renderTime(28800, 1000 * ms, 1018 * ms), 30000 * ms) == 538 * ms);
-    CHECK(s.display(renderTime(4800, 0, 1234 * ms), 30000 * ms) == 20 * ms);
+    CHECK(display(s, renderTime(28800, 1000 * ms, 1018 * ms), 30000 * ms) == 538 * ms);
+    CHECK(display(s, renderTime(4800, 0, 1234 * ms), 30000 * ms) == 20 * ms);
     CHECK(!flashAt(-ms) && flashAt(0) && !flashAt(80 * ms) && flashAt(500 * ms));
     Calibration preview{true}, input{false};
     for (int i = 0; i < 20; ++i)

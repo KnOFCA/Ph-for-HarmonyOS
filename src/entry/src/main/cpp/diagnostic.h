@@ -4,11 +4,11 @@
 #include <cstdint>
 #include <deque>
 #include <map>
-#include <set>
+#include "runtime.h"
 
 namespace pfh
 {
-constexpr int64_t length = 144000, prefill = 4800, margin = 1920;
+constexpr int64_t length = 144000, prefill = 4800;
 // 100 ms silence followed by a 10 ms bipolar test pulse every half second.
 inline int16_t sample(int64_t frame)
 {
@@ -16,6 +16,21 @@ inline int16_t sample(int64_t frame)
         return 0;
     auto i = (frame - prefill) % 24000;
     return i < 480 ? (i % 48 < 24 ? 1 : -1) * std::min(i, 480 - i) * 16 : 0;
+}
+inline const hrk::Pcm &diagnosticPcm()
+{
+    static const auto pulses = [] {
+        hrk::Pcm data;
+        data.samples.resize(length * 2);
+        for (int i = 0; i < length; ++i)
+            data.samples[2 * i] = data.samples[2 * i + 1] = sample(prefill + i);
+        return data;
+    }();
+    return pulses;
+}
+inline int64_t nsAt(int64_t frame)
+{
+    return frame * hrk::second / 48000;
 }
 inline int64_t position(int64_t base, int64_t frame)
 {
@@ -73,42 +88,57 @@ struct Watch
         return now - since < 1000000000;
     }
 };
-struct Window
+// M1 injects synthetic frame numbers, so its HRK host clock is the PCM frame axis.
+// Only the hardware probe (Watch) measures a stalled device in real time.
+class Window
 {
-    std::multiset<int64_t> pending;
+    std::unique_ptr<tap::Round> session;
+
+  public:
     int64_t watermark = -1, last = -1;
     int count = 0, late = 0;
     bool overflow = false, done = false;
+    size_t pending() const
+    {
+        return session ? session->queued() : 0;
+    }
+    void open()
+    {
+        if (session)
+            return;
+        tap::Chart probe;
+        probe.end = nsAt(length);
+        session = std::make_unique<tap::Round>(probe, diagnosticPcm());
+        hrk::require(session->start(0), hrk::Error::BackendFailure);
+    }
     bool push(int64_t frame)
     {
         if (done || overflow || frame > length)
             return false;
-        if (frame <= watermark)
+        if (frame < 0)
         {
             ++late;
             return false;
         }
-        if (pending.size() >= 256)
-        {
-            pending.clear();
-            overflow = true;
-            return false;
-        }
-        pending.insert(frame);
-        return true;
+        open();
+        bool ok = session->submit({nsAt(frame), 0, 0});
+        overflow = session->failed;
+        late = session->late;
+        return ok;
     }
     bool advance(int64_t frame)
     {
         if (done || overflow)
             return false;
-        watermark = std::max(watermark, frame - margin);
-        while (!pending.empty() && *pending.begin() <= watermark)
-        {
-            last = *pending.begin();
-            ++count;
-            pending.erase(pending.begin());
-        }
-        done = watermark >= length;
+        open();
+        const auto t = nsAt(frame);
+        done = session->update(t, t, t);
+        const auto &events = session->tape().events;
+        count = int(events.size());
+        if (count)
+            last = std::llround(events.back().songTime * 48000.0 / hrk::second);
+        if (t >= tap::slack)
+            watermark = std::llround(session->committed() * 48000.0 / hrk::second);
         return done;
     }
 };
